@@ -1,0 +1,894 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/1cf64edc8e7077b2a5d1ef60/w/6c91d358afcd74a3d57c9e1b/e/328dbd4d760246cbd265625c -->
+<mujoco model="newAH_export">
+  <option gravity="0 0 0"/>
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <equality solref="0.002 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+    <default class="newAH_export">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="50" dampratio="1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link rhandplatev2 -->
+    <body name="rhandplatev2" pos="0 0 0.15" quat="1 0 0 0" childclass="newAH_export">
+      <inertial pos="0 0 0" mass="1e-09" fullinertia="1e-09 1e-09 1e-09 0 0 0"/>
+      <!-- Part scs0009 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0983485 0.0522885" quat="0.706138 0.0370071 -0.0370071 0.706138" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0983485 0.0522885" quat="0.706138 0.0370071 -0.0370071 0.706138" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part finger_frame_1 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <!-- Part motorchousing_v3 -->
+      <geom type="mesh" class="visual" pos="0.0115503 0.0778588 -0.0498126" quat="0.473147 0.525483 0.473147 0.525483" mesh="motorchousing_v3" material="motorchousing_v3_material"/>
+      <geom type="mesh" class="collision" pos="0.0115503 0.0778588 -0.0498126" quat="0.473147 0.525483 0.473147 0.525483" mesh="motorchousing_v3" material="motorchousing_v3_material"/>
+      <!-- Part finger_frame_2 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <!-- Part rhandplatev2 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="rhandplatev2" material="rhandplatev2_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="rhandplatev2" material="rhandplatev2_material"/>
+      <!-- Part finger_frame_2_2 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <!-- Part bushing_0608_04 -->
+      <geom type="mesh" class="visual" pos="-0.0114497 0.0569566 0.0744374" quat="0.549525 -0.444997 0.549525 -0.444997" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0114497 0.0569566 0.0744374" quat="0.549525 -0.444997 0.549525 -0.444997" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part bushing_0608_04_2 -->
+      <geom type="mesh" class="visual" pos="-0.0114497 0.088945 0.0838786" quat="0.525483 -0.473147 0.525483 -0.473147" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0114497 0.088945 0.0838786" quat="0.525483 -0.473147 0.525483 -0.473147" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part bushing_0608_04_3 -->
+      <geom type="mesh" class="visual" pos="-0.0114497 0.0260841 0.0601194" quat="0.577453 -0.408103 0.577453 -0.408103" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0114497 0.0260841 0.0601194" quat="0.577453 -0.408103 0.577453 -0.408103" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part bushing_0608_04_4 -->
+      <geom type="mesh" class="visual" pos="-0.0214497 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0214497 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part scs0009_2 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0577751 0.0414876" quat="0.703233 0.0739128 -0.0739128 0.703233" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0577751 0.0414876" quat="0.703233 0.0739128 -0.0739128 0.703233" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part scs0009_3 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0863148 0.0510237" quat="0.706138 0.0370071 -0.0370071 0.706138" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0863148 0.0510237" quat="0.706138 0.0370071 -0.0370071 0.706138" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part finger_frame_2_3 -->
+      <geom type="mesh" class="visual" pos="-0.00734971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <geom type="mesh" class="collision" pos="-0.00734971 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="finger_frame_2" material="finger_frame_2_material"/>
+      <!-- Part scs0009_4 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0696107 0.0440033" quat="0.703233 0.0739128 -0.0739128 0.703233" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0696107 0.0440033" quat="0.703233 0.0739128 -0.0739128 0.703233" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part scs0009_5 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0311965 0.0275583" quat="0.696893 0.119748 -0.119748 0.696893" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0311965 0.0275583" quat="0.696893 0.119748 -0.119748 0.696893" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part finger_frame_1_2 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <!-- Part scs0009_6 -->
+      <geom type="mesh" class="visual" pos="-0.0185247 0.0426024 0.0315974" quat="0.696893 0.119748 -0.119748 0.696893" mesh="scs0009" material="scs0009_material"/>
+      <geom type="mesh" class="collision" pos="-0.0185247 0.0426024 0.0315974" quat="0.696893 0.119748 -0.119748 0.696893" mesh="scs0009" material="scs0009_material"/>
+      <!-- Part bushing_0608_04_5 -->
+      <geom type="mesh" class="visual" pos="-0.0214497 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0214497 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part bushing_0608_04_6 -->
+      <geom type="mesh" class="visual" pos="-0.0214497 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <geom type="mesh" class="collision" pos="-0.0214497 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+      <!-- Part scs0009_7 -->
+      <geom type="mesh" class="visual" pos="-0.00926303 0.0712558 -0.039798" quat="0.0515409 -0.983458 0.17341 0.00908805" mesh="scs0009__2" material="scs0009__2_material"/>
+      <geom type="mesh" class="collision" pos="-0.00926303 0.0712558 -0.039798" quat="0.0515409 -0.983458 0.17341 0.00908805" mesh="scs0009__2" material="scs0009__2_material"/>
+      <!-- Part finger_frame_1_3 -->
+      <geom type="mesh" class="visual" pos="-0.00794971 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <geom type="mesh" class="collision" pos="-0.00794971 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453" mesh="finger_frame_1" material="finger_frame_1_material"/>
+      <!-- Frame closing_1 (1)_2 -->
+      <site group="3" name="closing_1 (1)_2" pos="-0.0114497 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483"/>
+      <!-- Frame closing_1 (1)_2_z -->
+      <site group="3" name="closing_1 (1)_2_z" pos="-0.11145 0.088945 0.0838786" quat="0.473147 0.525483 -0.473147 -0.525483"/>
+      <!-- Frame closing_1 (2)_2 -->
+      <site group="3" name="closing_1 (2)_2" pos="-0.0114497 0.0569566 0.0744374" quat="0.444997 0.549525 -0.444997 -0.549525"/>
+      <!-- Frame closing_1 (2)_2_z -->
+      <site group="3" name="closing_1 (2)_2_z" pos="-0.11145 0.0569566 0.0744375" quat="0.444997 0.549525 -0.444997 -0.549525"/>
+      <!-- Frame closing_1 (3)_2 -->
+      <site group="3" name="closing_1 (3)_2" pos="-0.0114497 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453"/>
+      <!-- Frame closing_1 (3)_2_z -->
+      <site group="3" name="closing_1 (3)_2_z" pos="-0.11145 0.0260841 0.0601194" quat="0.408103 0.577453 -0.408103 -0.577453"/>
+      <!-- Link custom_servo_horn -->
+      <body name="custom_servo_horn" pos="-0.00399971 0.0983485 0.0522885" quat="0.418022 0.570314 -0.418022 -0.570314">
+        <!-- Joint from rhandplatev2 to custom_servo_horn -->
+        <joint axis="0 0 1" name="finger1_motor1" type="hinge" range="-1.3697430850565286 1.7718495685332645"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 -0 0 -0"/>
+        <!-- Part rotule_ball -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 0 -0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 0 -0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Part custom_servo_horn -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Link ball_link -->
+        <body name="ball_link" pos="-0.005 0 -0.0069" quat="0.0135945 0.993856 0.0522389 0.0966283">
+          <!-- Joint from custom_servo_horn to ball_link -->
+          <joint axis="0 0 1" name="passive_ball1" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever -->
+          <geom type="mesh" class="visual" pos="-0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part rotule_lever_2 -->
+          <geom type="mesh" class="visual" pos="-0 0 -0" quat="1 -0 -0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="-0 0 -0" quat="1 -0 -0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part m2_rod_l18 -->
+          <geom type="mesh" class="visual" pos="0 -0.03325 -0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.03325 -0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part spacer -->
+          <geom type="mesh" class="visual" pos="0 -0.033 0" quat="0 -0 0 1" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 0" quat="0 -0 0 1" mesh="spacer" material="spacer_material"/>
+          <!-- Link rotule_ball -->
+          <body name="rotule_ball" pos="-0 -0.033 -0" quat="0.707107 -0 -0.707107 -0">
+            <!-- Joint from ball_link to rotule_ball -->
+            <joint axis="0 0 1" name="passive_ball2" type="ball"/>
+            <inertial pos="-0.00053548 -0.0138487 -0.00723462" mass="0.00277119" fullinertia="8.10591e-07 8.8857e-08 7.69495e-07 -4.059e-09 7.669e-09 5.2924e-08"/>
+            <!-- Part link -->
+            <geom type="mesh" class="visual" pos="-0.00989177 -0.00137928 -0.0100051" quat="0.169616 0.751621 0.0911694 -0.63086" mesh="link" material="link_material"/>
+            <geom type="mesh" class="collision" pos="-0.00989177 -0.00137928 -0.0100051" quat="0.169616 0.751621 0.0911694 -0.63086" mesh="link" material="link_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_2 -->
+            <geom type="mesh" class="visual" pos="-0.000843335 0.00034631 0.00440668" quat="0.821633 0.0211575 -0.0996038 -0.560848" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="-0.000843335 0.00034631 0.00440668" quat="0.821633 0.0211575 -0.0996038 -0.560848" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Part rotule_ball_2 -->
+            <geom type="mesh" class="visual" pos="-0 0 0" quat="0.0554699 0.977562 0.184403 0.0853912" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="-0 0 0" quat="0.0554699 0.977562 0.184403 0.0853912" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_3 -->
+            <geom type="mesh" class="visual" pos="0.0038606 -0.00158533 -0.0201728" quat="0.0211575 -0.821633 0.560848 -0.0996038" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="0.0038606 -0.00158533 -0.0201728" quat="0.0211575 -0.821633 0.560848 -0.0996038" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Part rotule_ball_3 -->
+            <geom type="mesh" class="visual" pos="0.00301727 -0.00123902 -0.0157661" quat="0.977562 -0.0554699 -0.0853912 0.184403" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="0.00301727 -0.00123902 -0.0157661" quat="0.977562 -0.0554699 -0.0853912 0.184403" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Frame closing_ball1_2 -->
+            <site group="3" name="closing_ball1_2" pos="0.00301727 -0.00123902 -0.0157661" quat="0.821633 0.0211575 -0.0996038 -0.560848"/>
+            <!-- Link std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default -->
+            <body name="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" pos="-0.00403125 0.000694526 -0.0109868" quat="0.821633 0.0211575 -0.0996038 -0.560848">
+              <!-- Joint from rotule_ball to std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default -->
+              <joint axis="0 0 1" name="passive2 (1)" type="hinge"/>
+              <inertial pos="-0.00412585 -0.00930295 0.00225" mass="0.00201325" fullinertia="1.04453e-07 3.5896e-08 1.16807e-07 -3.785e-08 0 -0"/>
+              <!-- Part std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default -->
+              <geom type="mesh" class="visual" pos="-0.00879754 -0.0198367 0.00225" quat="0.592751 -0.385546 0.592751 0.385546" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <geom type="mesh" class="collision" pos="-0.00879754 -0.0198367 0.00225" quat="0.592751 -0.385546 0.592751 0.385546" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <!-- Part gimbal -->
+              <geom type="mesh" class="visual" pos="-0.0024325 -0.00548479 0.00225" quat="0.385546 0.592751 0.385546 -0.592751" mesh="gimbal" material="gimbal_material"/>
+              <geom type="mesh" class="collision" pos="-0.0024325 -0.00548479 0.00225" quat="0.385546 0.592751 0.385546 -0.592751" mesh="gimbal" material="gimbal_material"/>
+              <!-- Part plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5 -->
+              <geom type="mesh" class="visual" pos="-0.00802725 -0.0180998 0.00225" quat="0.385546 0.592751 0.385546 -0.592751" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <geom type="mesh" class="collision" pos="-0.00802725 -0.0180998 0.00225" quat="0.385546 0.592751 0.385546 -0.592751" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999 -->
+              <geom type="mesh" class="visual" pos="-0 0 0.00225" quat="0.838277 -0 -0 0.545245" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="-0 0 0.00225" quat="0.838277 -0 -0 0.545245" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Frame closing_1 (1)_1 -->
+              <site group="3" name="closing_1 (1)_1" pos="-0.00385146 -0.00868425 0.00225" quat="0.385546 0.592751 0.385546 -0.592751"/>
+              <!-- Frame closing_1 (1)_1_z -->
+              <site group="3" name="closing_1 (1)_1_z" pos="-0.0443931 -0.100097 0.00225" quat="0.385546 0.592751 0.385546 -0.592751"/>
+              <!-- Frame closing_3 (1)_2 -->
+              <site group="3" name="closing_3 (1)_2" pos="-0.0024325 -0.00548479 -0.00275" quat="0.978298 0 -0 -0.207205"/>
+              <!-- Frame closing_3 (1)_2_z -->
+              <site group="3" name="closing_3 (1)_2_z" pos="-0.0024325 -0.00548479 0.09725" quat="0.978298 0 -0 -0.207205"/>
+            </body>
+            <!-- Link parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999 -->
+            <body name="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" pos="0.00215374 -0.0487657 -0.00203569" quat="0.0211575 -0.821633 0.560848 -0.0996038">
+              <!-- Joint from rotule_ball to parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999 -->
+              <joint axis="0 0 1" name="passive4 (1)" type="hinge"/>
+              <inertial pos="0.0160269 -0.0116107 0.00225" mass="0.00540375" fullinertia="2.85219e-07 6.26024e-07 7.69492e-07 3.05352e-07 0 0"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default -->
+              <geom type="mesh" class="visual" pos="0.0212749 -0.0141823 -0.00735" quat="0.840043 0 -0 0.54252" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0212749 -0.0141823 -0.00735" quat="0.840043 0 -0 0.54252" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_2 -->
+              <geom type="mesh" class="visual" pos="0.0212749 -0.0141823 0.01185" quat="0 -0.840043 -0.54252 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0212749 -0.0141823 0.01185" quat="0 -0.840043 -0.54252 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part distal -->
+              <geom type="mesh" class="visual" pos="-0.0470458 0.0154002 0.00225" quat="0.38362 -0.594 -0.38362 -0.594" mesh="distal" material="distal_material"/>
+              <geom type="mesh" class="collision" pos="-0.0470458 0.0154002 0.00225" quat="0.38362 -0.594 -0.38362 -0.594" mesh="distal" material="distal_material"/>
+              <!-- Part distal_shell -->
+              <geom type="mesh" class="visual" pos="-0.0470458 0.0154002 0.00225" quat="0.38362 -0.594 -0.38362 -0.594" mesh="distal_shell" material="distal_shell_material"/>
+              <geom type="mesh" class="collision" pos="-0.0470458 0.0154002 0.00225" quat="0.38362 -0.594 -0.38362 -0.594" mesh="distal_shell" material="distal_shell_material"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2 -->
+              <geom type="mesh" class="visual" pos="0 0 0.00225" quat="0 -0.54252 0.840043 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="0 0 0.00225" quat="0 -0.54252 0.840043 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Frame tip1 -->
+              <site group="3" name="tip1" pos="0.0302891 -0.0243669 0.00225" quat="0.371332 -0.371332 0.601758 -0.601758"/>
+              <!-- Link parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b -->
+              <body name="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" pos="0.000351203 -0.00598971 0.00655" quat="0 -0.999999 0.00153333 -0">
+                <!-- Joint from parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999 to parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b -->
+                <joint axis="0 0 1" name="passive_5 (1)" type="hinge"/>
+                <inertial pos="-0.0249171 -0.00392936 0.0052354" mass="0.0101851" fullinertia="4.96149e-07 2.52849e-06 2.3577e-06 2.4514e-08 1.19e-10 3.04e-10"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_3 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 -0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 -0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_4 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.707107 -0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.707107 -0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_2 -->
+                <geom type="mesh" class="visual" pos="-0 -0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="-0 -0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Part proximal_shell -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <!-- Part proximal -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <!-- Frame closing_3 (1)_1 -->
+                <site group="3" name="closing_3 (1)_1" pos="-0.052 0 0" quat="1 0 0 -0"/>
+                <!-- Frame closing_3 (1)_1_z -->
+                <site group="3" name="closing_3 (1)_1_z" pos="-0.052 0 0.1" quat="1 0 0 -0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link rotule_ball_2 -->
+      <body name="rotule_ball_2" pos="-0.00399971 0.0863148 0.0510237" quat="0.49738 -0.502606 -0.49738 0.502606">
+        <!-- Joint from rhandplatev2 to rotule_ball_2 -->
+        <joint axis="0 0 1" name="finger1_motor2" type="hinge" range="-1.6859673163748938 1.4556253372148993"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 -0 -0 -0"/>
+        <!-- Part custom_servo_horn_2 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Part rotule_ball_4 -->
+        <geom type="mesh" class="visual" pos="-0.005 -0 -0.0069" quat="1 0 0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 -0 -0.0069" quat="1 0 0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_4 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Link m2_rod_l18 -->
+        <body name="m2_rod_l18" pos="-0.005 0 -0.0069" quat="0.413096 0.024289 0.910315 0.00936492">
+          <!-- Joint from rotule_ball_2 to m2_rod_l18 -->
+          <joint axis="0 0 1" name="passive_ball3" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever_3 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part spacer_2 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="0.707107 -0 0.707107 -0" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="0.707107 -0 0.707107 -0" mesh="spacer" material="spacer_material"/>
+          <!-- Part m2_rod_l18_2 -->
+          <geom type="mesh" class="visual" pos="0 0.00025 0" quat="0.707107 -0 0.707107 -0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="0 0.00025 0" quat="0.707107 -0 0.707107 -0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part rotule_lever_4 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Frame closing_ball1_1 -->
+          <site group="3" name="closing_ball1_1" pos="0 -0.033 0" quat="0 0.707107 0 0.707107"/>
+        </body>
+      </body>
+      <!-- Link custom_servo_horn_2 -->
+      <body name="custom_servo_horn_2" pos="-0.00399971 0.0696107 0.0440033" quat="0.393871 0.587253 -0.393871 -0.587253">
+        <!-- Joint from rhandplatev2 to custom_servo_horn_2 -->
+        <joint axis="0 0 1" name="finger2_motor1" type="hinge" range="-1.3910196117865272 1.750573041803266"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 0 -0 0"/>
+        <!-- Part rotule_ball_5 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 0 0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 0 0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_5 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Part custom_servo_horn_3 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Link ball_link_2 -->
+        <body name="ball_link_2" pos="-0.005 0 -0.0069" quat="0.0394839 0.00287234 -0.0192327 -0.999031">
+          <!-- Joint from custom_servo_horn_2 to ball_link_2 -->
+          <joint axis="0 0 1" name="passive_ball4" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever_5 -->
+          <geom type="mesh" class="visual" pos="0 0 -0" quat="1 0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 0 -0" quat="1 0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part rotule_lever_6 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 -0.707107 0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 -0.707107 0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part m2_rod_l18_3 -->
+          <geom type="mesh" class="visual" pos="-0 0.00025 0" quat="0.707107 0 0.707107 -0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="-0 0.00025 0" quat="0.707107 0 0.707107 -0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part spacer_3 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="0.707107 -0 0.707107 0" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="0.707107 -0 0.707107 0" mesh="spacer" material="spacer_material"/>
+          <!-- Link rotule_ball_3 -->
+          <body name="rotule_ball_3" pos="0 -0.033 -0" quat="0.707107 -0 -0.707107 0">
+            <!-- Joint from ball_link_2 to rotule_ball_3 -->
+            <joint axis="0 0 1" name="passive_ball5" type="ball"/>
+            <inertial pos="0.00127613 -0.0137689 0.00729392" mass="0.00277119" fullinertia="8.09994e-07 8.8915e-08 7.70034e-07 -3.8272e-08 -2.066e-09 -3.8356e-08"/>
+            <!-- Part rotule_ball_6 -->
+            <geom type="mesh" class="visual" pos="-3.30565e-05 -0.00090052 0.0160748" quat="0.00489434 -0.210739 -0.977141 -0.0275651" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="-3.30565e-05 -0.00090052 0.0160748" quat="0.00489434 -0.210739 -0.977141 -0.0275651" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_6 -->
+            <geom type="mesh" class="visual" pos="9.2394e-06 0.000251698 -0.00449295" quat="0.0160307 -0.541928 0.839958 0.0229523" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="9.2394e-06 0.000251698 -0.00449295" quat="0.0160307 -0.541928 0.839958 0.0229523" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Part link_2 -->
+            <geom type="mesh" class="visual" pos="0.011534 -0.00172759 0.00798958" quat="0.129524 0.694404 -0.168507 0.687482" mesh="link" material="link_material"/>
+            <geom type="mesh" class="collision" pos="0.011534 -0.00172759 0.00798958" quat="0.129524 0.694404 -0.168507 0.687482" mesh="link" material="link_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_7 -->
+            <geom type="mesh" class="visual" pos="-4.22959e-05 -0.00115222 0.0205677" quat="0.541928 0.0160307 0.0229523 -0.839958" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="-4.22959e-05 -0.00115222 0.0205677" quat="0.541928 0.0160307 0.0229523 -0.839958" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Part rotule_ball_7 -->
+            <geom type="mesh" class="visual" pos="-0 -0 -0" quat="0.210739 0.00489434 -0.0275651 0.977141" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="-0 -0 -0" quat="0.210739 0.00489434 -0.0275651 0.977141" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Frame closing_ball2_2 -->
+            <site group="3" name="closing_ball2_2" pos="-3.30565e-05 -0.00090052 0.0160748" quat="0.0275651 -0.977141 0.210739 0.00489434"/>
+            <!-- Link std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_2 -->
+            <body name="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_2" pos="0.00606337 0.000635582 0.0100137" quat="0.0160307 -0.541928 0.839958 0.0229523">
+              <!-- Joint from rotule_ball_3 to std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_2 -->
+              <joint axis="0 0 1" name="passive2 (2)" type="hinge"/>
+              <inertial pos="-0.0045509 -0.00910257 0.00225" mass="0.00201325" fullinertia="1.00816e-07 3.9533e-08 1.16807e-07 -4.085e-08 0 -0"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3 -->
+              <geom type="mesh" class="visual" pos="0 -0 0.00225" quat="0.850642 -0 -0 0.525745" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="0 -0 0.00225" quat="0.850642 -0 -0 0.525745" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Part std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_2 -->
+              <geom type="mesh" class="visual" pos="-0.00970389 -0.0194094 0.00225" quat="0.601495 -0.371758 0.601495 0.371758" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <geom type="mesh" class="collision" pos="-0.00970389 -0.0194094 0.00225" quat="0.601495 -0.371758 0.601495 0.371758" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <!-- Part plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_2 -->
+              <geom type="mesh" class="visual" pos="-0.00885424 -0.01771 0.00225" quat="0.371758 0.601495 0.371758 -0.601495" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <geom type="mesh" class="collision" pos="-0.00885424 -0.01771 0.00225" quat="0.371758 0.601495 0.371758 -0.601495" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <!-- Part gimbal_2 -->
+              <geom type="mesh" class="visual" pos="-0.0026831 -0.00536665 0.00225" quat="0.371758 0.601495 0.371758 -0.601495" mesh="gimbal" material="gimbal_material"/>
+              <geom type="mesh" class="collision" pos="-0.0026831 -0.00536665 0.00225" quat="0.371758 0.601495 0.371758 -0.601495" mesh="gimbal" material="gimbal_material"/>
+              <!-- Frame closing_1 (2)_1 -->
+              <site group="3" name="closing_1 (2)_1" pos="-0.00424825 -0.0084972 0.00225" quat="0.371758 0.601495 0.371758 -0.601495"/>
+              <!-- Frame closing_1 (2)_1_z -->
+              <site group="3" name="closing_1 (2)_1_z" pos="-0.0489666 -0.0979414 0.00225" quat="0.371758 0.601495 0.371758 -0.601495"/>
+              <!-- Frame closing_3 (2)_2 -->
+              <site group="3" name="closing_3 (2)_2" pos="-0.0026831 -0.00536665 -0.00275" quat="0.973253 -0 -0 -0.229737"/>
+              <!-- Frame closing_3 (2)_2_z -->
+              <site group="3" name="closing_3 (2)_2_z" pos="-0.0026831 -0.00536665 0.09725" quat="0.973253 -0 -0 -0.229737"/>
+            </body>
+            <!-- Link parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2 -->
+            <body name="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2" pos="-0.00390198 -0.0485786 0.00343022" quat="0.541928 0.0160307 0.0229523 -0.839958">
+              <!-- Joint from rotule_ball_3 to parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2 -->
+              <joint axis="0 0 1" name="passive4 (2)" type="hinge"/>
+              <inertial pos="0.0155282 -0.0122697 0.00225" mass="0.00540375" fullinertia="3.11288e-07 5.99955e-07 7.69492e-07 3.18504e-07 0 0"/>
+              <!-- Part distal_2 -->
+              <geom type="mesh" class="visual" pos="-0.0463618 0.017351 0.00225" quat="0.371133 -0.601881 -0.371133 -0.601881" mesh="distal" material="distal_material"/>
+              <geom type="mesh" class="collision" pos="-0.0463618 0.017351 0.00225" quat="0.371133 -0.601881 -0.371133 -0.601881" mesh="distal" material="distal_material"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_5 -->
+              <geom type="mesh" class="visual" pos="0.0206643 -0.0150582 0.01185" quat="0 0.851188 0.524862 0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0206643 -0.0150582 0.01185" quat="0 0.851188 0.524862 0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part distal_shell_2 -->
+              <geom type="mesh" class="visual" pos="-0.0463618 0.017351 0.00225" quat="0.371133 -0.601881 -0.371133 -0.601881" mesh="distal_shell" material="distal_shell_material"/>
+              <geom type="mesh" class="collision" pos="-0.0463618 0.017351 0.00225" quat="0.371133 -0.601881 -0.371133 -0.601881" mesh="distal_shell" material="distal_shell_material"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_6 -->
+              <geom type="mesh" class="visual" pos="0.0206643 -0.0150582 -0.00735" quat="0.851188 -0 -0 0.524862" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0206643 -0.0150582 -0.00735" quat="0.851188 -0 -0 0.524862" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4 -->
+              <geom type="mesh" class="visual" pos="0 0 0.00225" quat="0 -0.524862 0.851188 -0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="0 0 0.00225" quat="0 -0.524862 0.851188 -0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Frame tip2 -->
+              <site group="3" name="tip2" pos="0.0292454 -0.0256103 0.00225" quat="0.358686 -0.358686 0.60938 -0.60938"/>
+              <!-- Link parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_2 -->
+              <body name="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_2" pos="0.00010082 -0.00599915 0.00655" quat="0 1 -0.000488141 0">
+                <!-- Joint from parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2 to parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_2 -->
+                <joint axis="0 0 1" name="passive_5 (2)" type="hinge"/>
+                <inertial pos="-0.0249171 -0.00392936 0.0052354" mass="0.0101851" fullinertia="4.96149e-07 2.52849e-06 2.3577e-06 2.4514e-08 1.19e-10 3.04e-10"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_3 -->
+                <geom type="mesh" class="visual" pos="0 -0 0.00515" quat="0.707107 -0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="0 -0 0.00515" quat="0.707107 -0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_7 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 0.01685" quat="0 0.707107 -0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 0.01685" quat="0 0.707107 -0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_8 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 -0.00655" quat="0.707107 -0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 -0.00655" quat="0.707107 -0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part proximal_2 -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <!-- Part proximal_shell_2 -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_4 -->
+                <geom type="mesh" class="visual" pos="-0.052 -0 0.00515" quat="0.707107 0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 -0 0.00515" quat="0.707107 0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Frame closing_3 (2)_1 -->
+                <site group="3" name="closing_3 (2)_1" pos="-0.052 0 -0" quat="1 0 -0 0"/>
+                <!-- Frame closing_3 (2)_1_z -->
+                <site group="3" name="closing_3 (2)_1_z" pos="-0.052 0 0.1" quat="1 0 -0 0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link rotule_ball_4 -->
+      <body name="rotule_ball_4" pos="-0.00399971 0.0577751 0.0414876" quat="0.544668 -0.450929 -0.544668 0.450929">
+        <!-- Joint from rhandplatev2 to rotule_ball_4 -->
+        <joint axis="0 0 1" name="finger2_motor2" type="hinge" range="-1.592482372892438 1.5491102806973551"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 -0 -0 0"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_8 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Part rotule_ball_8 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 0 0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 0 0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part custom_servo_horn_4 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Link ball_link_3 -->
+        <body name="ball_link_3" pos="-0.005 0 -0.0069" quat="0.999395 0.0192691 0.00242497 0.0288661">
+          <!-- Joint from rotule_ball_4 to ball_link_3 -->
+          <joint axis="0 0 1" name="passive_ball6" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever_7 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 -0.707107 -0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 -0.707107 -0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part rotule_lever_8 -->
+          <geom type="mesh" class="visual" pos="-0 0 -0" quat="1 -0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="-0 0 -0" quat="1 -0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part m2_rod_l18_4 -->
+          <geom type="mesh" class="visual" pos="0 -0.03325 -0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.03325 -0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part spacer_4 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 0 -0 -1" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 0 -0 -1" mesh="spacer" material="spacer_material"/>
+          <!-- Frame closing_ball2_1 -->
+          <site group="3" name="closing_ball2_1" pos="0 -0.033 -0" quat="0 -0.707107 -0 -0.707107"/>
+        </body>
+      </body>
+      <!-- Link custom_servo_horn_3 -->
+      <body name="custom_servo_horn_3" pos="-0.00399971 0.0426024 0.0315974" quat="0.358299 0.609608 -0.358299 -0.609608">
+        <!-- Joint from rhandplatev2 to custom_servo_horn_3 -->
+        <joint axis="0 0 1" name="finger3_motor1" type="hinge" range="-1.4030719921611339 1.7385206614286592"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 -0 -0 0"/>
+        <!-- Part rotule_ball_9 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 -0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 -0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part custom_servo_horn_5 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_9 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Link ball_link_4 -->
+        <body name="ball_link_4" pos="-0.005 0 -0.0069" quat="0.0282952 0.954411 0.0262786 -0.295986">
+          <!-- Joint from custom_servo_horn_3 to ball_link_4 -->
+          <joint axis="0 0 1" name="passive_ball7" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever_9 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 -0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 -0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part rotule_lever_10 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 0" quat="0 0.707107 -0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 0" quat="0 0.707107 -0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part m2_rod_l18_5 -->
+          <geom type="mesh" class="visual" pos="-0 0.00025 0" quat="0.707107 0 0.707107 0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="-0 0.00025 0" quat="0.707107 0 0.707107 0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part spacer_5 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0" quat="0.707107 0 0.707107 -0" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0" quat="0.707107 0 0.707107 -0" mesh="spacer" material="spacer_material"/>
+          <!-- Link rotule_ball_5 -->
+          <body name="rotule_ball_5" pos="0 -0.033 0" quat="0.707107 -0 -0.707107 -0">
+            <!-- Joint from ball_link_4 to rotule_ball_5 -->
+            <joint axis="0 0 1" name="passive_ball8" type="ball"/>
+            <inertial pos="-0.00518212 -0.0138531 -0.0050645" mass="0.00277119" fullinertia="7.94847e-07 8.9544e-08 7.84552e-07 5.4392e-08 -2.0246e-08 1.9627e-08"/>
+            <!-- Part rotule_ball_10 -->
+            <geom type="mesh" class="visual" pos="-0.0091404 -0.00110802 -0.0132074" quat="0.931053 0.0297046 0.298245 0.208108" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="-0.0091404 -0.00110802 -0.0132074" quat="0.931053 0.0297046 0.298245 0.208108" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Part rotule_ball_11 -->
+            <geom type="mesh" class="visual" pos="-0 -0 -0" quat="0.0297046 -0.931053 -0.208108 0.298245" mesh="rotule_ball" material="rotule_ball_material"/>
+            <geom type="mesh" class="collision" pos="-0 -0 -0" quat="0.0297046 -0.931053 -0.208108 0.298245" mesh="rotule_ball" material="rotule_ball_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_10 -->
+            <geom type="mesh" class="visual" pos="-0.0116952 -0.00141771 -0.0168989" quat="0.189886 0.805508 -0.511199 -0.231895" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="-0.0116952 -0.00141771 -0.0168989" quat="0.189886 0.805508 -0.511199 -0.231895" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Part link_3 -->
+            <geom type="mesh" class="visual" pos="-0.0140276 -0.00175426 4.21253e-05" quat="0.12615 0.447463 0.168159 -0.869244" mesh="link" material="link_material"/>
+            <geom type="mesh" class="collision" pos="-0.0140276 -0.00175426 4.21253e-05" quat="0.12615 0.447463 0.168159 -0.869244" mesh="link" material="link_material"/>
+            <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_11 -->
+            <geom type="mesh" class="visual" pos="0.00255477 0.000309695 0.00369151" quat="0.805508 -0.189886 0.231895 -0.511199" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <geom type="mesh" class="collision" pos="0.00255477 0.000309695 0.00369151" quat="0.805508 -0.189886 0.231895 -0.511199" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+            <!-- Frame closing_ball3_2 -->
+            <site group="3" name="closing_ball3_2" pos="-0.0091404 -0.00110802 -0.0132074" quat="0.298245 0.208108 -0.931053 -0.0297046"/>
+            <!-- Link std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_3 -->
+            <body name="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_3" pos="-0.0106934 0.000546399 -0.00477451" quat="0.805508 -0.189886 0.231895 -0.511199">
+              <!-- Joint from rotule_ball_5 to std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_3 -->
+              <joint axis="0 0 1" name="passive2 (3)" type="hinge"/>
+              <inertial pos="-0.0044892 -0.00913316 0.00225" mass="0.00201325" fullinertia="1.01366e-07 3.8983e-08 1.16807e-07 -4.0431e-08 -0 -0"/>
+              <!-- Part gimbal_3 -->
+              <geom type="mesh" class="visual" pos="-0.00264672 -0.00538469 0.00225" quat="0.373791 0.600233 0.373791 -0.600233" mesh="gimbal" material="gimbal_material"/>
+              <geom type="mesh" class="collision" pos="-0.00264672 -0.00538469 0.00225" quat="0.373791 0.600233 0.373791 -0.600233" mesh="gimbal" material="gimbal_material"/>
+              <!-- Part std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_3 -->
+              <geom type="mesh" class="visual" pos="-0.00957232 -0.0194746 0.00225" quat="0.600233 -0.373791 0.600233 0.373791" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <geom type="mesh" class="collision" pos="-0.00957232 -0.0194746 0.00225" quat="0.600233 -0.373791 0.600233 0.373791" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+              <!-- Part plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_3 -->
+              <geom type="mesh" class="visual" pos="-0.00873419 -0.0177695 0.00225" quat="0.373791 0.600233 0.373791 -0.600233" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <geom type="mesh" class="collision" pos="-0.00873419 -0.0177695 0.00225" quat="0.373791 0.600233 0.373791 -0.600233" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_5 -->
+              <geom type="mesh" class="visual" pos="0 -0 0.00225" quat="0.848858 0 0 0.52862" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="0 -0 0.00225" quat="0.848858 0 0 0.52862" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Frame closing_1 (3)_1 -->
+              <site group="3" name="closing_1 (3)_1" pos="-0.00419065 -0.00852575 0.00225" quat="0.373791 0.600233 0.373791 -0.600233"/>
+              <!-- Frame closing_1 (3)_1_z -->
+              <site group="3" name="closing_1 (3)_1_z" pos="-0.0483027 -0.0982705 0.00225" quat="0.373791 0.600233 0.373791 -0.600233"/>
+              <!-- Frame closing_3 (3)_2 -->
+              <site group="3" name="closing_3 (3)_2" pos="-0.00264672 -0.00538469 -0.00275" quat="0.974025 -0 0 -0.226442"/>
+              <!-- Frame closing_3 (3)_2_z -->
+              <site group="3" name="closing_3 (3)_2_z" pos="-0.00264672 -0.00538469 0.09725" quat="0.974025 -0 0 -0.226442"/>
+            </body>
+            <!-- Link parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3 -->
+            <body name="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3" pos="0.00134209 -0.0486436 -0.00434486" quat="0.189886 0.805508 -0.511199 -0.231895">
+              <!-- Joint from rotule_ball_5 to parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3 -->
+              <joint axis="0 0 1" name="passive4 (3)" type="hinge"/>
+              <inertial pos="0.0156023 -0.0121753 0.00225" mass="0.00540375" fullinertia="3.07438e-07 6.03805e-07 7.69492e-07 3.16731e-07 0 0"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_9 -->
+              <geom type="mesh" class="visual" pos="0.0207551 -0.0149327 -0.00735" quat="0.849593 -0 -0 0.527439" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0207551 -0.0149327 -0.00735" quat="0.849593 -0 -0 0.527439" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_10 -->
+              <geom type="mesh" class="visual" pos="0.0207551 -0.0149327 0.01185" quat="0 0.849593 0.527439 0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <geom type="mesh" class="collision" pos="0.0207551 -0.0149327 0.01185" quat="0 0.849593 0.527439 0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+              <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_6 -->
+              <geom type="mesh" class="visual" pos="0 0 0.00225" quat="0 0.527439 -0.849593 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <geom type="mesh" class="collision" pos="0 0 0.00225" quat="0 0.527439 -0.849593 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+              <!-- Part distal_3 -->
+              <geom type="mesh" class="visual" pos="-0.0464661 0.0170696 0.00225" quat="0.372955 -0.600753 -0.372955 -0.600753" mesh="distal" material="distal_material"/>
+              <geom type="mesh" class="collision" pos="-0.0464661 0.0170696 0.00225" quat="0.372955 -0.600753 -0.372955 -0.600753" mesh="distal" material="distal_material"/>
+              <!-- Part distal_shell_3 -->
+              <geom type="mesh" class="visual" pos="-0.0464661 0.0170696 0.00225" quat="0.372955 -0.600753 -0.372955 -0.600753" mesh="distal_shell" material="distal_shell_material"/>
+              <geom type="mesh" class="collision" pos="-0.0464661 0.0170696 0.00225" quat="0.372955 -0.600753 -0.372955 -0.600753" mesh="distal_shell" material="distal_shell_material"/>
+              <!-- Frame tip3 -->
+              <site group="3" name="tip3" pos="0.0294 -0.0254326 0.00225" quat="0.360531 -0.360531 0.608291 -0.608291"/>
+              <!-- Link parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_3 -->
+              <body name="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_3" pos="0.000137178 -0.00599843 0.00655" quat="0 1 -0.000654607 0">
+                <!-- Joint from parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3 to parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_3 -->
+                <joint axis="0 0 1" name="passive_5 (3)" type="hinge"/>
+                <inertial pos="-0.0249171 -0.00392936 0.0052354" mass="0.0101851" fullinertia="4.96149e-07 2.52849e-06 2.3577e-06 2.4514e-08 1.19e-10 3.04e-10"/>
+                <!-- Part proximal_shell_3 -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_11 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part proximal_3 -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_5 -->
+                <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.707107 0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.707107 0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_12 -->
+                <geom type="mesh" class="visual" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_6 -->
+                <geom type="mesh" class="visual" pos="0 -0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <geom type="mesh" class="collision" pos="0 -0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                <!-- Frame closing_3 (3)_1 -->
+                <site group="3" name="closing_3 (3)_1" pos="-0.052 0 0" quat="1 0 -0 -0"/>
+                <!-- Frame closing_3 (3)_1_z -->
+                <site group="3" name="closing_3 (3)_1_z" pos="-0.052 0 0.1" quat="1 0 -0 -0"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link rotule_ball_6 -->
+      <body name="rotule_ball_6" pos="-0.00399971 0.0311965 0.0275583" quat="0.566651 -0.422974 -0.566651 0.422974">
+        <!-- Joint from rhandplatev2 to rotule_ball_6 -->
+        <joint axis="0 0 1" name="finger3_motor2" type="hinge" range="-1.622784171175963 1.5188084824138302"/>
+        <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 -0 0 0"/>
+        <!-- Part rotule_ball_12 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 -0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 -0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+        <!-- Part custom_servo_horn_6 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+        <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_12 -->
+        <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 -0.707107 -0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+        <!-- Link ball_link_5 -->
+        <body name="ball_link_5" pos="-0.005 0 -0.0069" quat="0.916884 0.0121779 0.398456 0.0202316">
+          <!-- Joint from rotule_ball_6 to ball_link_5 -->
+          <joint axis="0 0 1" name="passive_ball9" type="ball"/>
+          <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+          <!-- Part rotule_lever_11 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part rotule_lever_12 -->
+          <geom type="mesh" class="visual" pos="0 -0.033 0" quat="0 -0.707107 -0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <geom type="mesh" class="collision" pos="0 -0.033 0" quat="0 -0.707107 -0 -0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+          <!-- Part m2_rod_l18_6 -->
+          <geom type="mesh" class="visual" pos="0 0.00025 -0" quat="0.707107 -0 0.707107 0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <geom type="mesh" class="collision" pos="0 0.00025 -0" quat="0.707107 -0 0.707107 0" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+          <!-- Part spacer_6 -->
+          <geom type="mesh" class="visual" pos="0 0 -0" quat="0.707107 -0 0.707107 0" mesh="spacer" material="spacer_material"/>
+          <geom type="mesh" class="collision" pos="0 0 -0" quat="0.707107 -0 0.707107 0" mesh="spacer" material="spacer_material"/>
+          <!-- Frame closing_ball3_1 -->
+          <site group="3" name="closing_ball3_1" pos="0 -0.033 0" quat="0 -0.707107 -0 -0.707107"/>
+        </body>
+      </body>
+      <!-- Link bushing_0608_04 -->
+      <body name="bushing_0608_04" pos="0.00750356 0.0973186 -0.0162949" quat="0.050482 -0.963253 0.263447 0.0138067">
+        <!-- Joint from rhandplatev2 to bushing_0608_04 -->
+        <joint axis="0 0 1" name="finger4_motor3" type="hinge" range="-1.0 1.0"/>
+        <inertial pos="0 0 0" mass="1e-09" fullinertia="1e-09 1e-09 1e-09 0 0 0"/>
+        <!-- Part scs0009_8 -->
+        <geom type="mesh" class="visual" pos="-0.00605 0.0056 -0.017725" quat="0.707107 0.707107 -0 -0" mesh="scs0009" material="scs0009_material"/>
+        <geom type="mesh" class="collision" pos="-0.00605 0.0056 -0.017725" quat="0.707107 0.707107 -0 -0" mesh="scs0009" material="scs0009_material"/>
+        <!-- Part finger_frame_2_4 -->
+        <geom type="mesh" class="visual" pos="0 -0.0268 -0.0283" quat="0 -0 0 1" mesh="finger_frame_2" material="finger_frame_2_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.0268 -0.0283" quat="0 -0 0 1" mesh="finger_frame_2" material="finger_frame_2_material"/>
+        <!-- Part finger_housing_v3 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.001" quat="0.5 -0.5 0.5 -0.5" mesh="finger_housing_v3" material="finger_housing_v3_material"/>
+        <geom type="mesh" class="collision" pos="0 0 -0.001" quat="0.5 -0.5 0.5 -0.5" mesh="finger_housing_v3" material="finger_housing_v3_material"/>
+        <!-- Part circle_servo_horn -->
+        <geom type="mesh" class="visual" pos="0 0 0.003" quat="0.707107 -0.707107 -0 -0" mesh="circle_servo_horn" material="circle_servo_horn_material"/>
+        <geom type="mesh" class="collision" pos="0 0 0.003" quat="0.707107 -0.707107 -0 -0" mesh="circle_servo_horn" material="circle_servo_horn_material"/>
+        <!-- Part bushing_0608_04_7 -->
+        <geom type="mesh" class="visual" pos="0 -0.0268 -0.0248" quat="0 -0 -1 -0" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.0268 -0.0248" quat="0 -0 -1 -0" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+        <!-- Part scs0009_9 -->
+        <geom type="mesh" class="visual" pos="0.00605 0.0056 -0.017725" quat="0.707107 0.707107 -0 -0" mesh="scs0009" material="scs0009_material"/>
+        <geom type="mesh" class="collision" pos="0.00605 0.0056 -0.017725" quat="0.707107 0.707107 -0 -0" mesh="scs0009" material="scs0009_material"/>
+        <!-- Part bushing_0608_04_8 -->
+        <geom type="mesh" class="visual" pos="0 -0.0268 -0.0148" quat="0 0 -0 1" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.0268 -0.0148" quat="0 0 -0 1" mesh="bushing_0608_04" material="bushing_0608_04_material"/>
+        <!-- Part finger_frame_1_4 -->
+        <geom type="mesh" class="visual" pos="0 -0.0268 -0.0283" quat="0 -0 -0 1" mesh="finger_frame_1" material="finger_frame_1_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.0268 -0.0283" quat="0 -0 -0 1" mesh="finger_frame_1" material="finger_frame_1_material"/>
+        <!-- Frame closing_1 (4)_2 -->
+        <site group="3" name="closing_1 (4)_2" pos="0 -0.0268 -0.0248" quat="0 0 -0 1"/>
+        <!-- Frame closing_1 (4)_2_z -->
+        <site group="3" name="closing_1 (4)_2_z" pos="0 -0.0268 0.0752" quat="0 0 -0 1"/>
+        <!-- Link custom_servo_horn_4 -->
+        <body name="custom_servo_horn_4" pos="0.00605 0.0056 -0.03225" quat="0.00646626 -0 0 -0.999979">
+          <!-- Joint from bushing_0608_04 to custom_servo_horn_4 -->
+          <joint axis="0 0 1" name="finger4_motor1" type="hinge" range="-1.583728927905928 1.5578637256838652"/>
+          <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 0 0 0"/>
+          <!-- Part rotule_ball_13 -->
+          <geom type="mesh" class="visual" pos="-0.005 0 -0.0069" quat="1 0 -0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+          <geom type="mesh" class="collision" pos="-0.005 0 -0.0069" quat="1 0 -0 0" mesh="rotule_ball" material="rotule_ball_material"/>
+          <!-- Part custom_servo_horn_7 -->
+          <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+          <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+          <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_13 -->
+          <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+          <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 -0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+          <!-- Link ball_link_6 -->
+          <body name="ball_link_6" pos="-0.005 0 -0.0069" quat="0.0455913 0.85915 -0.0387888 0.50821">
+            <!-- Joint from custom_servo_horn_4 to ball_link_6 -->
+            <joint axis="0 0 1" name="passive_ball10" type="ball"/>
+            <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+            <!-- Part rotule_lever_13 -->
+            <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+            <!-- Part rotule_lever_14 -->
+            <geom type="mesh" class="visual" pos="0 0 0" quat="1 0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+            <geom type="mesh" class="collision" pos="0 0 0" quat="1 0 0 -0" mesh="rotule_lever" material="rotule_lever_material"/>
+            <!-- Part m2_rod_l18_7 -->
+            <geom type="mesh" class="visual" pos="0 -0.03325 0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.03325 0" quat="0 0 -0 -1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+            <!-- Part spacer_7 -->
+            <geom type="mesh" class="visual" pos="0 -0.033 0" quat="0 -0 -0 -1" mesh="spacer" material="spacer_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.033 0" quat="0 -0 -0 -1" mesh="spacer" material="spacer_material"/>
+            <!-- Link rotule_ball_7 -->
+            <body name="rotule_ball_7" pos="0 -0.033 -0" quat="0.707107 -0 -0.707107 -0">
+              <!-- Joint from ball_link_6 to rotule_ball_7 -->
+              <joint axis="0 0 1" name="passive_ball11" type="ball"/>
+              <inertial pos="0.00435931 -0.0145326 -0.00377003" mass="0.00277119" fullinertia="7.72025e-07 1.07603e-07 7.89316e-07 -7.984e-08 2.8327e-08 9.4485e-08"/>
+              <!-- Part rotule_ball_14 -->
+              <geom type="mesh" class="visual" pos="-0 0 -0" quat="0.18105 0.847967 0.141951 0.477518" mesh="rotule_ball" material="rotule_ball_material"/>
+              <geom type="mesh" class="collision" pos="-0 0 -0" quat="0.18105 0.847967 0.141951 0.477518" mesh="rotule_ball" material="rotule_ball_material"/>
+              <!-- Part link_4 -->
+              <geom type="mesh" class="visual" pos="0.00112331 -0.00273645 -0.013824" quat="0.228396 0.937259 -0.0276467 -0.261947" mesh="link" material="link_material"/>
+              <geom type="mesh" class="collision" pos="0.00112331 -0.00273645 -0.013824" quat="0.228396 0.937259 -0.0276467 -0.261947" mesh="link" material="link_material"/>
+              <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_14 -->
+              <geom type="mesh" class="visual" pos="0.0177415 -0.00353248 -0.00985493" quat="0.209635 -0.699977 0.499228 -0.465678" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+              <geom type="mesh" class="collision" pos="0.0177415 -0.00353248 -0.00985493" quat="0.209635 -0.699977 0.499228 -0.465678" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+              <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_15 -->
+              <geom type="mesh" class="visual" pos="-0.00387558 0.000771657 0.00215278" quat="0.699977 0.209635 -0.465678 -0.499228" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+              <geom type="mesh" class="collision" pos="-0.00387558 0.000771657 0.00215278" quat="0.699977 0.209635 -0.465678 -0.499228" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+              <!-- Part rotule_ball_15 -->
+              <geom type="mesh" class="visual" pos="0.013866 -0.00276082 -0.00770216" quat="0.847967 -0.18105 -0.477518 0.141951" mesh="rotule_ball" material="rotule_ball_material"/>
+              <geom type="mesh" class="collision" pos="0.013866 -0.00276082 -0.00770216" quat="0.847967 -0.18105 -0.477518 0.141951" mesh="rotule_ball" material="rotule_ball_material"/>
+              <!-- Frame closing_ball4_2 -->
+              <site group="3" name="closing_ball4_2" pos="0.013866 -0.00276082 -0.00770216" quat="0.209635 -0.699977 0.499228 -0.465678"/>
+              <!-- Link std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_4 -->
+              <body name="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_4" pos="0.00578158 -0.000580374 -0.0101823" quat="0.699977 0.209635 -0.465678 -0.499228">
+                <!-- Joint from rotule_ball_7 to std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_4 -->
+                <joint axis="0 0 1" name="passive2 (4)" type="hinge"/>
+                <inertial pos="-0.0046344 -0.00906034 0.00225" mass="0.00201325" fullinertia="1.0006e-07 4.029e-08 1.16807e-07 -4.1406e-08 0 -0"/>
+                <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_7 -->
+                <geom type="mesh" class="visual" pos="-0 -0 0.00225" quat="0.85305 0 -0 0.521829" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+                <geom type="mesh" class="collision" pos="-0 -0 0.00225" quat="0.85305 0 -0 0.521829" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+                <!-- Part plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_4 -->
+                <geom type="mesh" class="visual" pos="-0.00901669 -0.0176278 0.00225" quat="0.368989 0.603197 0.368989 -0.603197" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+                <geom type="mesh" class="collision" pos="-0.00901669 -0.0176278 0.00225" quat="0.368989 0.603197 0.368989 -0.603197" mesh="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5" material="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material"/>
+                <!-- Part gimbal_4 -->
+                <geom type="mesh" class="visual" pos="-0.00273233 -0.00534176 0.00225" quat="0.368989 0.603197 0.368989 -0.603197" mesh="gimbal" material="gimbal_material"/>
+                <geom type="mesh" class="collision" pos="-0.00273233 -0.00534176 0.00225" quat="0.368989 0.603197 0.368989 -0.603197" mesh="gimbal" material="gimbal_material"/>
+                <!-- Part std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_4 -->
+                <geom type="mesh" class="visual" pos="-0.00988193 -0.0193194 0.00225" quat="0.603197 -0.368989 0.603197 0.368989" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+                <geom type="mesh" class="collision" pos="-0.00988193 -0.0193194 0.00225" quat="0.603197 -0.368989 0.603197 0.368989" mesh="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default" material="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material"/>
+                <!-- Frame closing_1 (4)_1 -->
+                <site group="3" name="closing_1 (4)_1" pos="-0.00432619 -0.00845778 0.00225" quat="0.368989 0.603197 0.368989 -0.603197"/>
+                <!-- Frame closing_1 (4)_1_z -->
+                <site group="3" name="closing_1 (4)_1_z" pos="-0.0498651 -0.0974871 0.00225" quat="0.368989 0.603197 0.368989 -0.603197"/>
+                <!-- Frame closing_3 (4)_2 -->
+                <site group="3" name="closing_3 (4)_2" pos="-0.00273233 -0.00534176 -0.00275" quat="0.972186 0 -0 -0.234208"/>
+                <!-- Frame closing_3 (4)_2_z -->
+                <site group="3" name="closing_3 (4)_2_z" pos="-0.00273233 -0.00534176 0.09725" quat="0.972186 0 -0 -0.234208"/>
+              </body>
+              <!-- Link parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4 -->
+              <body name="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4" pos="0.000148382 -0.0486153 0.00483768" quat="0.209635 -0.699977 0.499228 -0.465678">
+                <!-- Joint from rotule_ball_7 to parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4 -->
+                <joint axis="0 0 1" name="passive4 (4)" type="hinge"/>
+                <inertial pos="0.015427 -0.0123966 0.00225" mass="0.00540375" fullinertia="3.16533e-07 5.9471e-07 7.69492e-07 3.20828e-07 0 0"/>
+                <!-- Part distal_shell_4 -->
+                <geom type="mesh" class="visual" pos="-0.0462179 0.0177307 0.00225" quat="0.368662 -0.603398 -0.368662 -0.603398" mesh="distal_shell" material="distal_shell_material"/>
+                <geom type="mesh" class="collision" pos="-0.0462179 0.0177307 0.00225" quat="0.368662 -0.603398 -0.368662 -0.603398" mesh="distal_shell" material="distal_shell_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_13 -->
+                <geom type="mesh" class="visual" pos="0.02054 -0.0152272 0.01185" quat="0 -0.853333 -0.521366 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="0.02054 -0.0152272 0.01185" quat="0 -0.853333 -0.521366 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Part parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_8 -->
+                <geom type="mesh" class="visual" pos="0 0 0.00225" quat="0 -0.521366 0.853333 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+                <geom type="mesh" class="collision" pos="0 0 0.00225" quat="0 -0.521366 0.853333 0" mesh="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999" material="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material"/>
+                <!-- Part distal_4 -->
+                <geom type="mesh" class="visual" pos="-0.0462179 0.0177307 0.00225" quat="0.368662 -0.603398 -0.368662 -0.603398" mesh="distal" material="distal_material"/>
+                <geom type="mesh" class="collision" pos="-0.0462179 0.0177307 0.00225" quat="0.368662 -0.603398 -0.368662 -0.603398" mesh="distal" material="distal_material"/>
+                <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_14 -->
+                <geom type="mesh" class="visual" pos="0.02054 -0.0152272 -0.00735" quat="0.853333 0 -0 0.521366" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <geom type="mesh" class="collision" pos="0.02054 -0.0152272 -0.00735" quat="0.853333 0 -0 0.521366" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                <!-- Frame tip4 -->
+                <site group="3" name="tip4" pos="0.0290343 -0.0258493 0.00225" quat="0.610846 0.610846 0.356184 0.356184"/>
+                <!-- Link parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_4 -->
+                <body name="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_4" pos="5.16084e-05 -0.00599978 0.00655" quat="0 -1 0.000254765 -0">
+                  <!-- Joint from parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4 to parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_4 -->
+                  <joint axis="0 0 1" name="passive_5 (4)" type="hinge"/>
+                  <inertial pos="-0.0249171 -0.00392936 0.0052354" mass="0.0101851" fullinertia="4.96149e-07 2.52849e-06 2.3577e-06 2.4514e-08 1.19e-10 3.04e-10"/>
+                  <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_15 -->
+                  <geom type="mesh" class="visual" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                  <geom type="mesh" class="collision" pos="-0.022 -0.004 0.01685" quat="0 -0.707107 0.707107 -0" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                  <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_7 -->
+                  <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                  <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.707107 -0 0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                  <!-- Part parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_8 -->
+                  <geom type="mesh" class="visual" pos="0 0 0.00515" quat="0.707107 0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                  <geom type="mesh" class="collision" pos="0 0 0.00515" quat="0.707107 0 -0 -0.707107" mesh="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b" material="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material"/>
+                  <!-- Part proximal_shell_4 -->
+                  <geom type="mesh" class="visual" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                  <geom type="mesh" class="collision" pos="-0.052 0 0.00515" quat="0.5 0.5 0.5 -0.5" mesh="proximal_shell" material="proximal_shell_material"/>
+                  <!-- Part proximal_4 -->
+                  <geom type="mesh" class="visual" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                  <geom type="mesh" class="collision" pos="-0.052 0 0.00525" quat="0.5 0.5 0.5 -0.5" mesh="proximal" material="proximal_material"/>
+                  <!-- Part std00447_thermoplastique_m2_5x6__configuration_default_16 -->
+                  <geom type="mesh" class="visual" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                  <geom type="mesh" class="collision" pos="-0.022 -0.004 -0.00655" quat="0.707107 0 0 -0.707107" mesh="std00447_thermoplastique_m2_5x6__configuration_default" material="std00447_thermoplastique_m2_5x6__configuration_default_material"/>
+                  <!-- Frame closing_3 (4)_1 -->
+                  <site group="3" name="closing_3 (4)_1" pos="-0.052 0 -0" quat="1 0 0 -0"/>
+                  <!-- Frame closing_3 (4)_1_z -->
+                  <site group="3" name="closing_3 (4)_1_z" pos="-0.052 0 0.1" quat="1 0 0 -0"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <!-- Link rotule_ball_8 -->
+        <body name="rotule_ball_8" pos="-0.00605 0.0056 -0.03225" quat="0.994584 0 -0 0.103933">
+          <!-- Joint from bushing_0608_04 to rotule_ball_8 -->
+          <joint axis="0 0 1" name="finger4_motor2" type="hinge" range="-1.779039061778119 1.362553591811674"/>
+          <inertial pos="-0.005 0 -0.00655938" mass="0.000410988" fullinertia="4.636e-09 4.636e-09 1e-09 0 0 -0"/>
+          <!-- Part ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_16 -->
+          <geom type="mesh" class="visual" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+          <geom type="mesh" class="collision" pos="-0.005 0 -0.0114" quat="0 0.707107 0.707107 0" mesh="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed" material="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material"/>
+          <!-- Part rotule_ball_16 -->
+          <geom type="mesh" class="visual" pos="-0.005 -0 -0.0069" quat="1 0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+          <geom type="mesh" class="collision" pos="-0.005 -0 -0.0069" quat="1 0 -0 -0" mesh="rotule_ball" material="rotule_ball_material"/>
+          <!-- Part custom_servo_horn_8 -->
+          <geom type="mesh" class="visual" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+          <geom type="mesh" class="collision" pos="0 0 -0.0025" quat="0 1 0 0" mesh="custom_servo_horn" material="custom_servo_horn_material"/>
+          <!-- Link ball_link_7 -->
+          <body name="ball_link_7" pos="-0.005 -0 -0.0069" quat="0.476333 -0.0470485 -0.876706 -0.0477557">
+            <!-- Joint from rotule_ball_8 to ball_link_7 -->
+            <joint axis="0 0 1" name="passive_ball12" type="ball"/>
+            <inertial pos="-0 -0.0165 -0" mass="0.000463323" fullinertia="6.4012e-08 1.597e-09 6.4012e-08 0 -0 -0"/>
+            <!-- Part rotule_lever_15 -->
+            <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 0.707107 0 0.707107" mesh="rotule_lever" material="rotule_lever_material"/>
+            <!-- Part rotule_lever_16 -->
+            <geom type="mesh" class="visual" pos="0 0 -0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+            <geom type="mesh" class="collision" pos="0 0 -0" quat="1 0 0 0" mesh="rotule_lever" material="rotule_lever_material"/>
+            <!-- Part m2_rod_l18_8 -->
+            <geom type="mesh" class="visual" pos="0 -0.03325 0" quat="0 0 0 1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.03325 0" quat="0 0 0 1" mesh="m2_rod_l18" material="m2_rod_l18_material"/>
+            <!-- Part spacer_8 -->
+            <geom type="mesh" class="visual" pos="0 -0.033 -0" quat="0 0 0 1" mesh="spacer" material="spacer_material"/>
+            <geom type="mesh" class="collision" pos="0 -0.033 -0" quat="0 0 0 1" mesh="spacer" material="spacer_material"/>
+            <!-- Frame closing_ball4_1 -->
+            <site group="3" name="closing_ball4_1" pos="0 -0.033 -0" quat="0 0.707107 0 0.707107"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl"/>
+    <mesh file="scs0009.stl"/>
+    <mesh file="rotule_lever.stl"/>
+    <mesh file="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl"/>
+    <mesh file="rhandplatev2.stl"/>
+    <mesh file="spacer.stl"/>
+    <mesh file="rotule_ball.stl"/>
+    <mesh file="scs0009__2.stl"/>
+    <mesh file="gimbal.stl"/>
+    <mesh file="distal.stl"/>
+    <mesh file="custom_servo_horn.stl"/>
+    <mesh file="distal_shell.stl"/>
+    <mesh file="finger_frame_2.stl"/>
+    <mesh file="circle_servo_horn.stl"/>
+    <mesh file="proximal_shell.stl"/>
+    <mesh file="link.stl"/>
+    <mesh file="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5.stl"/>
+    <mesh file="bushing_0608_04.stl"/>
+    <mesh file="m2_rod_l18.stl"/>
+    <mesh file="motorchousing_v3.stl"/>
+    <mesh file="finger_housing_v3.stl"/>
+    <mesh file="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl"/>
+    <mesh file="proximal.stl"/>
+    <mesh file="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default.stl"/>
+    <mesh file="std00447_thermoplastique_m2_5x6__configuration_default.stl"/>
+    <mesh file="finger_frame_1.stl"/>
+    <material name="scs0009_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="finger_frame_1_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="motorchousing_v3_material" rgba="0.796078 0.823529 0.937255 1"/>
+    <material name="finger_frame_2_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="rhandplatev2_material" rgba="0.301961 0.301961 0.301961 1"/>
+    <material name="bushing_0608_04_material" rgba="0.301961 0.301961 0.301961 1"/>
+    <material name="scs0009__2_material" rgba="0.796078 0.823529 0.937255 1"/>
+    <material name="rotule_ball_material" rgba="0.960784 0.835294 0.470588 1"/>
+    <material name="ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed_material" rgba="0.603922 0.647059 0.686275 1"/>
+    <material name="custom_servo_horn_material" rgba="1 1 1 1"/>
+    <material name="rotule_lever_material" rgba="0.196078 0.196078 0.196078 1"/>
+    <material name="m2_rod_l18_material" rgba="0.811765 0.858824 0.898039 1"/>
+    <material name="spacer_material" rgba="0.501961 0.501961 0.501961 1"/>
+    <material name="link_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="gimbal_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5_material" rgba="0.603922 0.647059 0.686275 1"/>
+    <material name="parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_material" rgba="0.603922 0.647059 0.686275 1"/>
+    <material name="std00447_thermoplastique_m2_5x6__configuration_default_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="distal_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="distal_shell_material" rgba="1 1 1 1"/>
+    <material name="parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_material" rgba="0.603922 0.647059 0.686275 1"/>
+    <material name="proximal_shell_material" rgba="1 1 1 1"/>
+    <material name="proximal_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="finger_housing_v3_material" rgba="0.796078 0.823529 0.937255 1"/>
+    <material name="circle_servo_horn_material" rgba="0.796078 0.823529 0.937255 1"/>
+  </asset>
+  <actuator>
+    <position class="newAH_export" name="finger1_motor1" joint="finger1_motor1" inheritrange="1"/>
+    <position class="newAH_export" name="finger1_motor2" joint="finger1_motor2" inheritrange="1"/>
+    <position class="newAH_export" name="finger2_motor1" joint="finger2_motor1" inheritrange="1"/>
+    <position class="newAH_export" name="finger2_motor2" joint="finger2_motor2" inheritrange="1"/>
+    <position class="newAH_export" name="finger3_motor1" joint="finger3_motor1" inheritrange="1"/>
+    <position class="newAH_export" name="finger3_motor2" joint="finger3_motor2" inheritrange="1"/>
+    <position class="newAH_export" name="finger4_motor3" joint="finger4_motor3" inheritrange="1"/>
+    <position class="newAH_export" name="finger4_motor1" joint="finger4_motor1" inheritrange="1"/>
+    <position class="newAH_export" name="finger4_motor2" joint="finger4_motor2" inheritrange="1"/>
+  </actuator>
+  <equality>
+    <connect site1="closing_1 (1)_1" site2="closing_1 (1)_2"/>
+    <connect site1="closing_1 (1)_1_z" site2="closing_1 (1)_2_z"/>
+    <connect site1="closing_3 (1)_1" site2="closing_3 (1)_2"/>
+    <connect site1="closing_3 (1)_1_z" site2="closing_3 (1)_2_z"/>
+    <connect site1="closing_1 (2)_1" site2="closing_1 (2)_2"/>
+    <connect site1="closing_1 (2)_1_z" site2="closing_1 (2)_2_z"/>
+    <connect site1="closing_3 (2)_1" site2="closing_3 (2)_2"/>
+    <connect site1="closing_3 (2)_1_z" site2="closing_3 (2)_2_z"/>
+    <connect site1="closing_1 (3)_1" site2="closing_1 (3)_2"/>
+    <connect site1="closing_1 (3)_1_z" site2="closing_1 (3)_2_z"/>
+    <connect site1="closing_3 (3)_1" site2="closing_3 (3)_2"/>
+    <connect site1="closing_3 (3)_1_z" site2="closing_3 (3)_2_z"/>
+    <connect site1="closing_1 (4)_1" site2="closing_1 (4)_2"/>
+    <connect site1="closing_1 (4)_1_z" site2="closing_1 (4)_2_z"/>
+    <connect site1="closing_3 (4)_1" site2="closing_3 (4)_2"/>
+    <connect site1="closing_3 (4)_1_z" site2="closing_3 (4)_2_z"/>
+    <connect site1="closing_ball1_1" site2="closing_ball1_2"/>
+    <connect site1="closing_ball2_1" site2="closing_ball2_2"/>
+    <connect site1="closing_ball3_1" site2="closing_ball3_2"/>
+    <connect site1="closing_ball4_1" site2="closing_ball4_2"/>
+  </equality>
+</mujoco>

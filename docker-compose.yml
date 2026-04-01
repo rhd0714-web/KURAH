@@ -1,0 +1,42 @@
+services:
+  ik_node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kurah_ik:humble
+
+    # ── 볼륨: 호스트 KURAH 폴더 → 컨테이너 /workspace ───────────────────
+    volumes:
+      - .:/workspace
+
+    # ── 시리얼 디바이스 ────────────────────────────────────────────────────
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0   # SCS0009 (손가락 9 DoF)
+      - /dev/ttyUSB1:/dev/ttyUSB1   # STS3215 (팔 6 DoF)
+
+    # ── 권한 ──────────────────────────────────────────────────────────────
+    # dialout 그룹 없이 USB 시리얼 접근 보장
+    network_mode: host
+
+    privileged: false
+    group_add:
+      - dialout
+
+    # ── ROS2 환경 소싱 + ik_node 실행 ──────────────────────────────────────
+    # 기본값은 bash 대기; ik_node 실행은 아래 주석 해제 또는
+    # `docker compose run ik_node` 에서 커맨드 오버라이드로 사용
+    #
+    # 자동 실행하려면 아래 두 줄 주석 해제:
+    # command: >
+    #   bash -c "source /opt/ros/humble/setup.bash && python3 /workspace/ik_node.py"
+
+    stdin_open: true
+    tty: true
+
+    environment:
+      - ROS_DOMAIN_ID=0
+      # mediapipe / OpenCV headless 환경 경고 억제
+      - DISPLAY=
+
+    # ── 재시작 정책 (데몬 운영 시 활성화) ─────────────────────────────────
+    # restart: unless-stopped
