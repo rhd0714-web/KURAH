@@ -131,6 +131,9 @@ def process_img(hand_proc, image, debug=False):
 
         R = np.array([unit_x, -unit_y, unit_z]).reshape((3, 3))
 
+        if debug:
+            print(f"[R matrix]:\n{np.round(R, 3)}")
+
         # ── 드로잉 ───────────────────────────────────────────────────
         mp_drawing.draw_landmarks(
             image, lm_norm, mp_hands.HAND_CONNECTIONS,
@@ -161,7 +164,7 @@ def _fmt(v):
 
 # ── mocap 업데이트 (mj_mink_right.py write_mocap_pos 그대로) ─────────────
 
-SCALE = 0.6  # 사람 손 6cm × 0.6 → ~3.6cm 이동 (실측 후 조정)
+SCALE = 1  # 사람 손 6cm × 0.6 → ~3.6cm 이동 (실측 후 조정)
 
 # MediaPipe hand frame → MuJoCo world frame 회전 행렬
 #   hand axis 0 (palm normal, unit_x)         → world +x
@@ -182,6 +185,8 @@ def write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4):
         delta = tip - neutral_tip[i]
         delta = np.clip(delta, -0.15, 0.15)  # 15cm 이상 변화 무시
         data.mocap_pos[i] = base_pos[i] + R_HAND_TO_WORLD @ delta * SCALE
+        print(f"[MOCAP {i}] delta={np.round(delta,4).tolist()} "
+              f"→ pos={np.round(data.mocap_pos[i],4).tolist()}")
 
 
 # ── 메인 ─────────────────────────────────────────────────────────────────
