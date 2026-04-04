@@ -204,20 +204,25 @@ def _fmt(v):
 
 # ── mocap 업데이트 (mj_mink_right.py write_mocap_pos 그대로) ─────────────
 
+% 사람 손 움직임을 로봇/시뮬레이터 움직임에 얼마나 반영할지 비율 지정. 
 SCALE = 0.6  # 사람 손 6cm × 0.6 → ~3.6cm 이동 (실측 후 조정)
 
 # MediaPipe hand frame → MuJoCo world frame 회전 행렬
 #   hand axis 0 (palm normal, unit_x)         → world +x
-#   hand axis 1 (index→pinky, −unit_y)        → world −y  (MuJoCo y = ring→index)
+#   hand axis 1 (index→pinky, −unit 	_y)        → world −y  (MuJoCo y = ring→index)
 #   hand axis 2 (finger direction, unit_z)    → world +z
 # y축만 반전: 나머지 두 축은 방향이 일치함.
 # ※ 실제 로봇 자세에 따라 행 순서/부호 조정 필요 (캘리브레이션 포인트)
+
+% 사람 손 좌표계 > MuJoCo world 좌표계로 바꾸는 회전행렬. 지금은 우선 단위행렬 생성.
 R_HAND_TO_WORLD = np.array([
     [1,  0, 0],   # world x ← hand axis 0
     [0,  1, 0],   # world y ← hand axis 1
     [0,  0, 1],   # world z ← hand axis 2
-], dtype=float)
+], dtype=float)  % 배열 원소 타입을 실수형으로 지정.
 
+% mocap 목표점 위치를 갱신하는 함수.
+% data: MuJoCo 상태, base_pos: 초기 기준 mocap 위치, neutral_tip: 중립 손 자세, tip1~tip4: 현재 손가락 벡터
 def write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4):
     """mocap_pos[i] = base_pos[i] + R_HAND_TO_WORLD @ clip(tip_i - neutral_tip[i]) * SCALE"""
     for i, tip in enumerate([tip1, tip2, tip3, tip4]):
@@ -227,44 +232,53 @@ def write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4):
 
 # ── 메인 ─────────────────────────────────────────────────────────────────
 
+% 이 프로그램의 실제 실행 본체.
 def main():
     # ── MuJoCo / Mink 초기화 ─────────────────────────────────────────
-    model = mujoco.MjModel.from_xml_path(str(MJCF_PATH))
-    configuration = mink.Configuration(model)
-    data = configuration.data
+    model = mujoco.MjModel.from_xml_path(str(MJCF_PATH)) % MuJoCo XML 모델 불러오기. /str(MJCF_PATH)는 Path 객체를 문자열 경로로 변환.
+    configuration = mink.Configuration(model) % Mink가 IK를 풀 때 사용할 configuration 객체 생성. 
+    data = configuration.data % 그 configuration 안의 MuJoCo data를 꺼냄. 즉, 상태값 접근을 쉽게 하려고 따로 변수에 저장. 
 
-    eq_task      = mink.EqualityConstraintTask(model, cost=1000.0)
-    posture_task = mink.PostureTask(model, cost=1e-2)
+
+    eq_task      = mink.EqualityConstraintTask(model, cost=1000.0) % 볼 조인트 유지하는 task
+    posture_task = mink.PostureTask(model, cost=1e-2) % 기본 자세 유지하려는 task
+    % tip1~4 사이트를 목표 위치에 맞추는 frame task. position만 맞춤. orientation은 신경 안 씀.
     task1 = mink.FrameTask('tip1', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
     task2 = mink.FrameTask('tip2', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
     task3 = mink.FrameTask('tip3', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
     task4 = mink.FrameTask('tip4', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
     tasks = [eq_task, posture_task, task1, task2, task3, task4]
 
+    % 현재 자세를 posture task의 목표 자세로 설정. 즉 기본적으로는 현재 모양을 유지하려고 함. 
     posture_task.set_target_from_configuration(configuration)
+    % figer1~4 target mocap을 현재 tip1~4 위치로 옮긴다. 즉, 초기에는 목표점이 실제 손가락 끝 위치와 일치하게 맞춤.
     mink.move_mocap_to_frame(model, data, "finger1_target", "tip1", "site")
     mink.move_mocap_to_frame(model, data, "finger2_target", "tip2", "site")
     mink.move_mocap_to_frame(model, data, "finger3_target", "tip3", "site")
     mink.move_mocap_to_frame(model, data, "finger4_target", "tip4", "site")
 
     # 초기 mocap 위치를 base_pos로 저장
-    base_pos = data.mocap_pos[:4].copy()
-    print("[INIT] move_mocap_to_frame 완료 — 초기 mocap_pos (= base_pos):")
+    base_pos = data.mocap_pos[:4].copy() % [:4]: 처음 4개 슬라이싱, .copy(): 복사본 만들기
+    print("[INIT] move_mocap_to_frame 완료 — 초기 mocap_pos (= base_pos):") % 초기화 로그
     for i, name in enumerate(["finger1_target", "finger2_target",
-                               "finger3_target", "finger4_target"]):
-        print(f"  base_pos[{i}] ({name}): {np.round(base_pos[i], 4).tolist()}")
+                               "finger3_target", "finger4_target"]):      % 각 손가락 target 이름을 반복.
+        print(f"  base_pos[{i}] ({name}): {np.round(base_pos[i], 4).tolist()}") % 각 target의 초기 위치 출력.
 
     # 관절 ID 사전 계산 (ik_node.py 방식 — mj_name2id로 안정적 인덱싱)
+    
+    % 리스트 컴프리헨션 시작. 리스트 컴프리헨션: 반복문으로 리스트를 짧게 만드는 문법
     joint_ids = [
-        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)
+        mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, name)    % 관절 이름으로 MuJoCo 내부 ID를 찾는다.
         for name in JOINT_NAMES
     ]
+    % 앞서 만든 관절 이름 리스트를 순회.
     for name, jid in zip(JOINT_NAMES, joint_ids):
-        if jid == -1:
-            print(f"[WARN] Joint '{name}' not found in MJCF — 관절 이름 확인 필요")
+        if jid == -1:    % ID를 못찾았으면 -1
+            print(f"[WARN] Joint '{name}' not found in MJCF — 관절 이름 확인 필요")  % 관절 이름이 모델에 없는 경우 경고
 
     # ── 웹캠 초기화 ──────────────────────────────────────────────────
-    cap = cv2.VideoCapture(CAM_INDEX)
+    cap = cv2.VideoCapture(CAM_INDEX)    % 웹캠 열기
+    % 카메라가 열리지 않으면,
     if not cap.isOpened():
         raise RuntimeError(f"웹캠을 열 수 없습니다 (VideoCapture({CAM_INDEX}))\n"
                            "  → v4l2-ctl --list-devices  로 올바른 인덱스 확인 후\n"
@@ -276,71 +290,96 @@ def main():
     neutral_tip = None   # 첫 손 감지 시 자동 저장, 스페이스바로 재캘리브레이션
     cam_fail_count = 0   # cap.read() 연속 실패 횟수
 
+    % MuJoCo viewer를 열고 viewer라는 이름으로 사용.
+    % with는 자원 관리 구문이다. 창/파일/연결 같은 걸 열고, 끝나면 자동 정리하는 데 좋다.
     with mujoco.viewer.launch_passive(model, data) as viewer, \
          mp_hands.Hands(model_complexity=0,
                         min_detection_confidence=0.5,
                         min_tracking_confidence=0.5) as hands:
 
+        % viewer 창이 살아 있는 동안 계속 반복. 즉, 메인 실행 루프다. 
         while viewer.is_running():
-            step_start = time.time()
-            debug = (frame_count % 30 == 0)
+            step_start = time.time()   % 현재 시간을 기록.
+            debug = (frame_count % 30 == 0)    % 30프로엠마다 한 번 디버그 출력 켜기. %는 나머지 연산자. frame_count % ==30 이면 30의 배수 프레임
             tip1 = tip2 = tip3 = tip4 = None
 
             # ── 카메라 프레임 처리 ────────────────────────────────────
-            ret, frame = cap.read()
+            ret, frame = cap.read()   % 카메라에서 프레임 읽기. ret: 성공 여부(True/False), frame: 이미지.
+            			      % 함수에서 여러 값을 반환하면 이렇게 한 번에 받을 수 있다.
+            % 프레임 읽기에 실패했으면
             if not ret:
                 cam_fail_count += 1
                 if cam_fail_count % 30 == 1:  # 첫 실패 및 30회마다 경고
                     print(f"[WARN] cap.read() 실패 {cam_fail_count}회 연속 — 카메라 연결 확인")
-            else:
+            else:     % 프레임 읽기 성공
                 cam_fail_count = 0
-                frame = cv2.flip(frame, 1)
+                frame = cv2.flip(frame, 1)   % 1값은 좌우 반전. 웹캠 영상이 거울처럼 보이도록 맞추는 용도
+                % 앞에서 만든 process_img()함수 호출. 이미지 처리, 손 랜드마크 그림, tip 벡터 계산 결과를 한꺼번에 받음.
                 frame, tip1, tip2, tip3, tip4 = process_img(hands, frame,
                                                              debug=debug)
 
+                % 네 손가락 벡터가 모두 유효하면.
+                % all(...): 모두 참이면 True, for t in [...]: generator 표현식.
                 if all(t is not None for t in [tip1, tip2, tip3, tip4]):
-                    if neutral_tip is None:
-                        neutral_tip = [tip1.copy(), tip2.copy(),
-                                       tip3.copy(), tip4.copy()]
-                        print(f"[CALIB] neutral_tip 자동 저장: "
+                    if neutral_tip is None:   % 중립 자세가 아직 저장되지 않았으면. 즉, 첫 유효 프레임이면.
+                        neutral_tip = [tip1.copy(), tip2.copy(),  % 현재 손가락 벡터들을 중립 자세로 저장.
+                                       tip3.copy(), tip4.copy()]  % 왜? 원본을 나중에 덮어쓰지 않게 하려고
+                        print(f"[CALIB] neutral_tip 자동 저장: "    % 중립 자세 저장 결과 출력.
                               f"tip1={np.round(neutral_tip[0],4).tolist()}, "
                               f"tip2={np.round(neutral_tip[1],4).tolist()}, "
                               f"tip3={np.round(neutral_tip[2],4).tolist()}, "
                               f"tip4={np.round(neutral_tip[3],4).tolist()}")
-                    write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4)
+                    % 현재 손 변화량을 기반으로 mocap 목표점 갱신. 
+                    % 즉, 사람 손 움직임이 시뮬레이터 목표점으로 반영되는 핵심 한 줄이다.
+                    write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4) 
 
                 # ── 디버그: tip 벡터 (30프레임마다) ──────────────────
+                % 디버그 프레임이면.
                 if debug:
-                    print(f"[frame {frame_count}] tip vectors:")
+                    print(f"[frame {frame_count}] tip vectors:")  % 프레임 번호와 함께 tip벡터 로그 시작.
+                    % 손가락별 tip 벡터 출력.
                     print(f"  tip1(검지): {_fmt(tip1)}")
                     print(f"  tip2(중지): {_fmt(tip2)}")
                     print(f"  tip3(약지): {_fmt(tip3)}")
                     print(f"  tip4(엄지): {_fmt(tip4)}")
 
-                cv2.imshow("MediaPipe Hands", frame)
+                cv2.imshow("MediaPipe Hands", frame)   % OpenCV 창에 현재 프레임 표시
 
             # ── 디버그: mocap_pos (30프레임마다) ─────────────────────
             if debug:
-                print(f"[frame {frame_count}] mocap_pos:")
-                for i in range(4):
-                    print(f"  mocap_pos[{i}]: {np.round(data.mocap_pos[i], 4).tolist()}")
+                print(f"[frame {frame_count}] mocap_pos:")  % mocap 위치 로그 시작.
+                for i in range(4):  % 0~3 반복. range(4): 0,1,2,3
+                    print(f"  mocap_pos[{i}]: {np.round(data.mocap_pos[i], 4).tolist()}") % mocap위치 출력
 
             # ── IK 풀기 (손 미감지 또는 neutral 미저장 시 건너뜀) ────
+            
+            % 손가락 벡터가 모두 있고, 중립 자세도 저장된 경우에만 IK 수행. 즉, 손 인식이 안 되거나 중립 캘리브레이션 전이면 IK를 풀지 않는다. 
             if all(t is not None for t in [tip1, tip2, tip3, tip4]) and neutral_tip is not None:
+                % finger target mocap 위치를 읽어서 task의 목표로 설정.
+		% task는 원래 tip 사이트를 어디로 보내고 싶다는 목표를 담는 객체인데, 그 목표를 현재 mocap target의 pose로 갱신하는 것.
                 task1.set_target(mink.SE3.from_mocap_name(model, data, "finger1_target"))
                 task2.set_target(mink.SE3.from_mocap_name(model, data, "finger2_target"))
                 task3.set_target(mink.SE3.from_mocap_name(model, data, "finger3_target"))
                 task4.set_target(mink.SE3.from_mocap_name(model, data, "finger4_target"))
 
+		% IK를 푼다. 출력 vel은 관절 속도 벡터라고 보면 된다. 
+		% 입력 의미> configuration: 현재 자세, tasks: 만족시킬 목표, DT: 시간 간격, "quadprog":QP solver, 1e-5: 허용 오차/정규화 관련 파라미터. 핵심은 이 줄이 "목표 tip 위치에 가기 위한 관절 변화량"을 계산하는 부분. 
                 vel = mink.solve_ik(configuration, tasks, DT, "quadprog", 1e-5)
+                
+                % 구한 관절 속도 vel을 시간 DT만큼 적분해서 실제 자세를 업데이트.
+                % 속도 * 시간 = 위치 변화. 즉 관절각을 조금씩 갱신한다.
+                % inplace는 보통 원본 자체를 직접 수정한다는 의미다. 
                 configuration.integrate_inplace(vel, DT)
 
                 # ── 관절각 터미널 출력 (디버그) — 총 9개 ──────────────
+                
+                % 각 joint의 현재 위치값을 읽어서 배열로 만듦.
+                % 이건 리스트 컴프리헨션이다. for jid in joint_ids, 각 joint의 qpos[0]읽기, 그 결과를 np.array(...)로 배열화
                 motor_pos = np.array([data.joint(jid).qpos[0] for jid in joint_ids])
-                print(f"joints(rad): {np.round(motor_pos, 3)}", end="\r")
+                print(f"joints(rad): {np.round(motor_pos, 3)}", end="\r")  % 관절각을 라디안 단위로 출력.
 
             # ── viewer 갱신 ───────────────────────────────────────────
-            viewer.sync()
+            viewer.sync()  % MuJoCo viewer를 현재 데이터 상태와 동기화. 즉 화면 갱신. 
 
             # ── 키 입력 처리 ─────────────────────────────────────────
             key = cv2.waitKey(1) & 0xFF
@@ -358,16 +397,16 @@ def main():
                 else:
                     print("[CALIB] 손이 감지되지 않아 neutral_tip 저장 실패")
 
-            frame_count += 1
+            frame_count += 1   % 프레임 수 1 증가.
 
             # ── 루프 속도 제한 ────────────────────────────────────────
-            elapsed = time.time() - step_start
-            if elapsed < DT:
-                time.sleep(DT - elapsed)
+            elapsed = time.time() - step_start   % 이번 루프가 얼마나 걸렸는지 계산.
+            if elapsed < DT:    % 루프가 목표 시간보다 빨리 끝났으면.
+                time.sleep(DT - elapsed)    % 남은 시간만큼 쉬어서 루프 주기를 DT에 맞춤. 즉, 100Hz 비슷하게 맞추려는 코드.
 
-    cap.release()
-    cv2.destroyAllWindows()
-    print()  # 터미널 개행 정리
+    cap.release()   % 웹캠 해제.
+    cv2.destroyAllWindows()   % OpenCV 창 닫기.
+    print()  # 터미널 개행 정리   % 마지막 줄바꿈.
 
 if __name__ == "__main__":
     main()
