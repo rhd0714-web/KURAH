@@ -49,7 +49,7 @@
 | 리타게팅 | AmazingHand 내장 IK — fingertip 5개 엔드포인트 → 관절각 변환 |
 | 시뮬레이터 | MuJoCo (Phase 2 중심) / Isaac Lab (Phase 3 조건부) |
 | 학습 | BC → DAPG 확장 (BC는 DAPG Stage 1로 동일 데모 데이터 재활용) |
-| 제어 | Python + ROS2 |
+| 제어 | Python + UDP 소켓 (노트북 ↔ 라즈베리파이) |
 | 시연 대상 | 실리콘 팔 팬텀 고정 세팅 (실제 사람 대상 시연 없음) |
 
 ---
@@ -149,7 +149,7 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 | 3주차 | E | 거즈 대용 종이 겹침 수 실물 테스트 확정 |
 | 4주차 | A+B+E | 데모 100~300회 수집 (성공 에피소드만 저장) |
 | 4주차 | C+D | BC 학습 코드 구현 (정책 네트워크, 데이터로더, 학습 루프) |
-| 5주차 | 전원 | MuJoCo BC 학습 실행 + 실제 로봇 배포 인터페이스 준비 (ROS2 브릿지, 서보 제어) |
+| 5주차 | 전원 | MuJoCo BC 학습 실행 + 실제 로봇 배포 인터페이스 준비 (UDP 소켓, 서보 제어) |
 | 5주차 | E | 핀셋 파지 force 튜닝 |
 | 6주차 | 전원 | BC 정책 실제 로봇 배포 + 팬텀 대상 성능 검증 |
 
@@ -183,7 +183,7 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 | A | URDF 모델링 + IK 연결 | 데모 수집 + 학습 모니터링 | sim2real 배포 + 성능 평가 |
 | B | 듀얼캠 MediaPipe + ArUco 인식 | 데모 수집 + 하이퍼파라미터 튜닝 | 서보 피드백 System ID |
 | C | MuJoCo 튜토리얼 + URDF 임포트 | MuJoCo 환경 구축 + BC 코드 구현 | Isaac Lab 이식 + DAPG 학습 |
-| D | DAPG 원본 코드 분석 | BC 학습 코드 구현 + ROS2 브릿지 | Domain Randomization + 상처 인식 모델 시도 |
+| D | DAPG 원본 코드 분석 | BC 학습 코드 구현 + UDP 소켓 브릿지 | Domain Randomization + 상처 인식 모델 시도 |
 | E | 하드웨어 수정 + 서보 테스트 + 핀셋 거치대 제작 | 데모 수집 + 핀셋 파지 force 튜닝 + 실제 로봇 배포 인터페이스 | 발표 자료 + 최종 성능 평가 |
 
 **공통 원칙**
@@ -214,7 +214,7 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 | SCS/STS 이중 전원 관리 | 🔴 높음 | Phase 1에서 E가 전원 분리 회로 사전 확인 필수 |
 | Sim-to-Real 전이 실패 | 🔴 높음 | Phase 3 조건부 진행으로 최소 출품엔 영향 없음 |
 | 거즈 근사 모델링 오차 | 🟡 중간 | 종이 겹침 수 실물 테스트 확정 후 MuJoCo 파라미터 입력. E 실물 검수 |
-| AmazingHand IK 실시간 스트리밍 미지원 | 🟡 확인 필요 | 미지원 시 별도 IK solver 구현 |
+| IK 움직임 바운더리 협소 | 🟡 중간 | SCALE·actuator range·R_HAND_TO_WORLD 순으로 원인 특정 후 조정 |
 | BC 과적합 | 🟡 중간 | 초기 세팅 3~5가지 분산, 100~300회 수집으로 완화 |
 | MuJoCo→Isaac Lab 정책 transfer 실패 | 🟡 중간 | 7주차 전용 테스트 후 진행 여부 결정 |
 | DAPG 학습 불안정 | 🟡 중간 | 체크포인트 B까지 BC 완성으로 출품 보장 |
@@ -234,163 +234,152 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 
 *최종 업데이트: 2026-04-01*
 
-
 ---
 
 # CLAUDE.md — AmazingHand IK 리타게팅 프로젝트
 
 ## 프로젝트 목적
 AmazingHand 원본 레포의 dora/MuJoCo 기반 파이프라인을 제거하고
-Mink IK + ROS2 + Python으로 재구성.
-손 9 DoF만 IK 적용. 팔 6 DoF는 직접 조작 BC 학습.
+Mink IK + UDP 소켓 + Python으로 재구성.
+ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모터 제어) UDP 소켓 통신.
+
+손(AmazingHand) 9 DoF만 IK 적용.
+팔 6 DoF는 실제 로봇 팔을 손으로 직접 움직여 관절각 기록 → BC 학습.
 
 ---
 
-## 핵심 파일 위치
+## 전체 파이프라인 구조
+
+### Phase 1 (지금 — 손 IK 테스트)
+```
+[노트북] ik_test_visual.py
+  MediaPipe 웹캠 → tip 벡터 추출
+        ↓
+  Mink QP IK → 손 관절각 [9개]
+        ↓
+  MuJoCo passive viewer 시각화
+        ↓ UDP 소켓 (포트 5005)
+[라즈베리파이] servo_controller.py
+  손 관절각 9개 수신 → SCS0009 제어
+```
+
+### Phase 2 (데모 수집 + BC 학습)
+```
+[손 데이터 수집]
+  MediaPipe → IK → 손 관절각 시퀀스 저장
+
+[팔 데이터 수집 — IK 미사용]
+  STS3215 passive 모드 (토크 오프)
+  → 실제 로봇 팔을 손으로 직접 움직이며 관절각 기록
+  → 손 데이터와 공통 타임스탬프로 동기화 저장
+
+[BC 학습]
+  손 + 팔 데이터 → BC 정책 학습
+```
+
+### Phase 2 이후 (BC 정책 배포)
+```
+[노트북] bc_inference.py
+  BC 정책 → 손 관절각 [9개] + 팔 관절각 [6개] 동시 출력
+        ↓ UDP 소켓 (포트 5005)
+[라즈베리파이] servo_controller.py
+  관절각 15개 수신 → SCS0009 (손) + STS3215 (팔) 동시 제어
+```
+
+---
+
+## 파일 구조
+
+### 노트북
+| 파일 | 단계 | 역할 |
+|------|------|------|
+| ik_test_visual.py | Phase 1 (진행 중) | MediaPipe + Mink IK + MuJoCo 뷰어 + 소켓 송신 |
+| data_collector.py | Phase 2 | 손+팔 데모 데이터 수집 및 동기화 저장 |
+| bc_train.py | Phase 2 | 수집 데이터로 BC 학습 |
+| bc_inference.py | Phase 2 이후 | BC 정책 실행 + 소켓 송신 |
+
+### 라즈베리파이
+| 파일 | 역할 |
+|------|------|
+| servo_controller.py | 소켓 수신 → SCS0009 + STS3215 제어 |
+
+---
+
+## Phase 1 남은 작업
+
+- [ ] **UDP 소켓 송신 코드 추가** — ik_test_visual.py에 손 관절각 9개를 라즈베리파이로 전송하는 소켓 송신 루프 추가
+- [ ] **MuJoCo 내 손가락 움직임 바운더리 개선** — 손가락 굽힘 및 사이드 움직임 시 로봇 핸드가 충분히 움직이지 않는 문제. IK 문제일 수도, 아닐 수도 있음. 아래 순서로 원인 특정:
+  1. **SCALE** — 현재 `0.6`. 사람 손 delta 크기 대비 로봇 손 응답 범위 확인 후 조정
+  2. **actuator range** — MJCF actuator ctrlrange가 home pose 기준 좁게 잡혀 있을 가능성. 실제 가동 범위 재확인 필요 (newAH_mjcf_IK/progress.md 항목)
+  3. **R_HAND_TO_WORLD** — MediaPipe hand frame → MuJoCo world frame 축 매핑이 굽힘/사이드 방향을 제대로 전달하지 못할 가능성. 특히 굽힘(z축)과 사이드(y축) 방향 부호/순서 점검
+
+---
+
+## 핵심 참고 파일
 
 | 파일 | 역할 |
 |------|------|
 | AmazingHand-main/Demo/AHSimulation/AHSimulation/mj_mink_right.py | IK 로직 참고 원본 |
 | AmazingHand-main/Demo/HandTracking/HandTracking/main.py | MediaPipe 로직 참고 |
 | AmazingHand-main/PythonExample/AmazingHand_Demo.py | 서보 제어 패턴 참고 |
-| AmazingHand-main/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/scene.xml | MJCF 모델 (수정 없이 재사용) |
+| newAH_mjcf_IK/scene.xml | MJCF 모델 (수정 없이 재사용) |
 
 ---
 
-## 구현할 파일
+## 소켓 통신 스펙
 
-### ik_node.py
-mj_mink_right.py 기반, dora + MuJoCo 완전 제거 후 ROS2 노드로 구현.
+| 항목 | 내용 |
+|------|------|
+| 프로토콜 | UDP |
+| 포트 | 5005 |
+| 통신 매체 | 유선 이더넷 권장 / WiFi 5GHz 가능 |
 
-**인터페이스:**
-- subscribe: /tip_vectors (Float64MultiArray[12])
-  [tip1_x, tip1_y, tip1_z, tip2_x, ..., tip4_z]
-- publish: /joint_commands (Float64MultiArray[9])
-  [finger1_m1, finger1_m2, ..., finger4_m1, finger4_m2, finger4_m3]
-- Timer: 100Hz → create_timer(0.01, ik_callback)
-- Executor: rclpy.spin() (기본, SingleThreadedExecutor 불필요)
-
-**제거할 코드:**
-```
-import mujoco
-import mujoco.viewer
-from dora import Node
-import pyarrow as pa
-from mink.contrib import TeleopMocap
-self.node = Node()
-for event in self.node: (이벤트 루프 전체)
-self.node.send_output()
-pa.array(), .values, .as_py()
-mujoco.viewer.launch_passive()
-viewer.sync()
-```
-
-**유지할 코드:**
-```
-import mink
-MJCF 로드: mink.Configuration(model_path)
-FrameTask × 4 (tip1, tip2, tip3, tip4)
-PostureTask (cost=1e-2)
-EqualityConstraintTask (cost=1000.0)
-write_mocap_pos() 스케일/오프셋 로직
-mink.solve_ik() + configuration.integrate_inplace()
-motor_pos[9] 추출
-```
-
-**pyarrow → Float64MultiArray 교체:**
+### Phase 1~2: 손만 전송 (9개)
 ```python
-# 원본 (pyarrow)
-[x,y,z] = hand[0]['r_tip1'].values
-x.as_py()
+# [노트북] 송신
+import socket, numpy as np
 
-# 교체
-data = list(msg.data)
-tip1 = data[0:3]
-tip2 = data[3:6]
-tip3 = data[6:9]
-tip4 = data[9:12]
-self.data.mocap_pos[0] = [tip1[0]*1.5-0.025,
-                          tip1[1]*1.5+0.022,
-                          tip1[2]*1.5+0.098]
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+RPI_IP   = "192.168.0.2"   # 라즈베리파이 IP — 실측 후 교체 필수
+RPI_PORT = 5005
+
+hand_angles = np.zeros(9, dtype=np.float32)
+sock.sendto(hand_angles.tobytes(), (RPI_IP, RPI_PORT))
+
+# [라즈베리파이] 수신
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind(("0.0.0.0", 5005))
+data, _ = sock.recvfrom(1024)
+hand_angles = np.frombuffer(data, dtype=np.float32)  # [9]
 ```
 
-**전체 뼈대:**
+### Phase 2 이후: 손+팔 동시 전송 (15개)
 ```python
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import Float64MultiArray
-import mink
-import numpy as np
-from pathlib import Path
+# [노트북] 송신
+joint_angles = np.zeros(15, dtype=np.float32)  # 손 9 + 팔 6
+sock.sendto(joint_angles.tobytes(), (RPI_IP, RPI_PORT))
 
-MJCF_PATH = Path(__file__).parent / "newAH_mjcf_IK/scene.xml"
+# [라즈베리파이] 수신 및 분리
+data, _ = sock.recvfrom(1024)
+joint_angles = np.frombuffer(data, dtype=np.float32)
+hand_angles = joint_angles[:9]   # → SCS0009
+arm_angles  = joint_angles[9:]   # → STS3215
 
-class IKNode(Node):
-    def __init__(self):
-        super().__init__('ik_node')
-        # Mink 초기화 (MuJoCo 없이)
-        self.configuration = mink.Configuration(MJCF_PATH)
-        # FrameTask × 4
-        self.tasks = [
-            mink.EqualityConstraintTask(self.configuration.model, cost=1000.0),
-            mink.PostureTask(self.configuration.model, cost=1e-2),
-            mink.FrameTask('tip1', 'site', position_cost=1.0),
-            mink.FrameTask('tip2', 'site', position_cost=1.0),
-            mink.FrameTask('tip3', 'site', position_cost=1.0),
-            mink.FrameTask('tip4', 'site', position_cost=1.0),
-        ]
-        self.motor_pos = np.zeros(9)
-        self.sub = self.create_subscription(
-            Float64MultiArray, '/tip_vectors', self.update_target, 10)
-        self.pub = self.create_publisher(
-            Float64MultiArray, '/joint_commands', 10)
-        self.timer = self.create_timer(0.01, self.ik_callback)
-
-    def update_target(self, msg):
-        data = list(msg.data)
-        tip1, tip2 = data[0:3], data[3:6]
-        tip3, tip4 = data[6:9], data[9:12]
-        self.configuration.data.mocap_pos[0] = [
-            tip1[0]*1.5-0.025, tip1[1]*1.5+0.022, tip1[2]*1.5+0.098]
-        self.configuration.data.mocap_pos[1] = [
-            tip2[0]*1.5-0.025, tip2[1]*1.5-0.009, tip2[2]*1.5+0.092]
-        self.configuration.data.mocap_pos[2] = [
-            tip3[0]*1.5-0.025, tip3[1]*1.5-0.040, tip3[2]*1.5+0.082]
-        self.configuration.data.mocap_pos[3] = [
-            tip4[0]*1.5+0.024, tip4[1]*1.5+0.019, tip4[2]*1.5+0.017]
-
-    def ik_callback(self):
-        # task target 설정
-        for i, task in enumerate(self.tasks[2:], start=0):
-            task.set_target(
-                mink.SE3.from_mocap_name(
-                    self.configuration.model,
-                    self.configuration.data,
-                    f"finger{i+1}_target"))
-        # IK 풀기
-        vel = mink.solve_ik(
-            self.configuration, self.tasks, 0.01, "quadprog", 1e-5)
-        self.configuration.integrate_inplace(vel, 0.01)
-        # 관절각 추출
-        joint_names = [
-            "finger1_motor1","finger1_motor2",
-            "finger2_motor1","finger2_motor2",
-            "finger3_motor1","finger3_motor2",
-            "finger4_motor1","finger4_motor2","finger4_motor3"]
-        for i, name in enumerate(joint_names):
-            self.motor_pos[i] = self.configuration.data.joint(name).qpos[0]
-        # publish
-        msg = Float64MultiArray()
-        msg.data = self.motor_pos.tolist()
-        self.pub.publish(msg)
-
-def main():
-    rclpy.init()
-    node = IKNode()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+# 수신 크기로 Phase 자동 구분
+# len(joint_angles) == 9  → 손만 (Phase 1~2)
+# len(joint_angles) == 15 → 손+팔 (BC 배포 이후)
 ```
+
+---
+
+## MJCF 모델 핵심 정보
+
+| 요소 | 이름 |
+|------|------|
+| site (fingertip) | tip1, tip2, tip3, tip4 |
+| mocap body | finger1_target ~ finger4_target |
+| 관절 | finger{1~3}_motor{1,2} / finger4_motor{1,2,3} |
+| 모델 경로 | newAH_mjcf_IK/scene.xml |
 
 ---
 
@@ -404,32 +393,21 @@ def main():
 | [3] | 4 | 중지 | motor2 |
 | [4] | 5 | 약지 | motor1 |
 | [5] | 6 | 약지 | motor2 |
-| [6] | 7 | 엄지 | finger4_motor1 (bend) |
-| [7] | 8 | 엄지 | finger4_motor2 (side) |
-| [8] | 9 | 엄지 | finger4_motor3 (opposition, range -1.0~1.0 rad) |
-
----
-
-## MJCF 모델 핵심 정보
-
-| 요소 | 이름 |
-|------|------|
-| site (fingertip) | tip1, tip2, tip3, tip4 |
-| mocap body | finger1_target ~ finger4_target |
-| 관절 | finger{1~3}_motor{1,2} / finger4_motor{1,2,3} |
-| finger4_motor3 범위 | -1.0~1.0 rad (서보 ID 9) |
-| 모델 경로 | newAH_mjcf_IK/scene.xml |
+| [6] | 7 | 엄지 | motor1 (bend) |
+| [7] | 8 | 엄지 | motor2 (side) |
+| [8] | 9 | 엄지 | motor3 (roll) |
 
 ---
 
 ## 서보 제어
+
 ```python
-# SCS0009 (손가락 9개)
+# SCS0009 (손가락 9개) — 노트북 또는 라즈베리파이
 from rustypot import Scs0009PyController
 c = Scs0009PyController(serial_port="/dev/ttyUSB0", baudrate=1000000)
 MiddlePos = [3, 0, -5, -8, -2, 5, -12, 0, 0]  # 실측 후 교체 필수
 
-# STS3215 (팔 6 DoF)
+# STS3215 (팔 6 DoF) — 라즈베리파이
 from scservo_sdk import PortHandler, sms_sts
 port = PortHandler("/dev/ttyUSB1")
 ```
@@ -437,43 +415,45 @@ port = PortHandler("/dev/ttyUSB1")
 ---
 
 ## 필요 패키지
+
 ```
-mujoco>=3.3.2     # Mink 의존성 (시뮬레이터 불사용, 모델 로딩용)
+# 노트북
+mujoco>=3.3.2        # Mink 의존성 (시뮬레이터 아님, 모델 로딩 + passive viewer용)
 mink>=0.0.11
 qpsolvers[quadprog]>=4.7.1
 mediapipe>=0.10.14
 opencv-python>=4.8.0
 numpy>=1.26
 scipy>=1.12
-rustypot
-ftservo-python-sdk
-rclpy, std_msgs  # ROS2 Humble (시스템 설치)
-```
+socket                # 파이썬 기본 내장
 
-주의: mujoco 패키지는 Mink 의존성으로 여전히 설치 필요.
-      단, 코드에서 import mujoco는 하지 않음.
+# 라즈베리파이
+rustypot              # SCS0009 제어
+ftservo-python-sdk    # STS3215 제어
+numpy>=1.26
+socket                # 파이썬 기본 내장
+```
 
 ---
 
 ## 주의사항
 
-1. MiddlePos[9] 반드시 실물 캘리브레이션 후 교체
-2. mocap_pos 오프셋(×1.5, ±0.025 등) 손목 추가 후 재보정
-3. SCS0009 + STS3215 USB 포트 물리 분리 필수
-4. finger4_motor3: newAH_mjcf_IK/newAH.xml 에 정의됨 (서보 ID 9, range -1.0~1.0 rad)
-   원래 MJCF 내 이름은 thumb_opposition 이었으나 finger4_motor3 으로 통일 완료
-5. configuration.data.joint(name).qpos[0] 방식은
-   Mink 버전에 따라 동작 안 할 수 있음.
-   안 되면 mujoco의 mj_name2id로 인덱스 직접 조회 필요.
-```
-
----
+1. MiddlePos[9] 반드시 실물 캘리브레이션 후 교체 (틀리면 서보 손상)
+2. mocap_pos 오프셋(SCALE, R_HAND_TO_WORLD) 손목 추가 후 재보정 필요
+3. SCS0009 + STS3215 USB 포트 물리 분리 필수 (/dev/ttyUSB0, /dev/ttyUSB1)
+4. finger4_motor3 관절 이름은 MJCF 실제 이름으로 확인 필요
+5. 관절각 추출 시 `data.qpos[jid]` 사용 (`data.joint(name)` 방식 사용 금지)
+6. RPI_IP는 실제 라즈베리파이 IP로 교체 필수 (현재 192.168.0.2는 예시)
+7. 유선 이더넷 권장. WiFi 사용 시 반드시 5GHz 대역 사용
+8. 팔 데이터 수집은 STS3215 passive 모드(토크 오프)로 직접 움직이며 관절각 기록
+9. 손 BC + 팔 BC 동시 실행 시 타임스탬프 동기화 필수
+   → data_collector.py에서 공통 타임스탬프 기준으로 저장
+10. mujoco 패키지는 Mink 의존성으로 설치 필요하나 코드에서 직접 import하는 것은
+    passive viewer 사용 시에만 허용 (import mujoco, import mujoco.viewer)
 
 ---
 
 ## 환경
 
-ROS2: Humble (Ubuntu 22.04)
-Python: 3.10 (ROS2 Humble 기본)
-Executor: SingleThreadedExecutor
+Python: 3.10
 IK 주기: 100Hz

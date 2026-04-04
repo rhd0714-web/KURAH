@@ -126,5 +126,76 @@ onshape-to-robot .
 1. [ ] actuator range 초기자세 기준 재설정
 2. [ ] Onshape 파트 재료 지정 → 재export
 3. [x] MuJoCo viewer에서 전체 관절 IK 동작 검증 (Mink IK)
-4. [ ] MediaPipe(핸드 트래킹) → Mink IK 연동 테스트
+4. [x] MediaPipe(핸드 트래킹) → Mink IK 연동 테스트 (`ik_test_visual.py`)
 5. [ ] 실제 로봇 하드웨어 배포 및 제어 루프 구축
+
+---
+
+## ik_test_visual.py 수정 이력 (2026-04-01)
+
+웹캠 → MediaPipe → Mink IK → MuJoCo viewer 단독 실행 테스트 파일.
+
+### 1. write_mocap_pos() 오프셋 방식 교체
+
+**이전**: 원본 mj_mink_right.py의 하드코딩 오프셋 그대로 사용
+```python
+# 원본 방식 (AH_Right MJCF에 calibrated — newAH MJCF에는 맞지 않음)
+data.mocap_pos[0] = [tip1[0]*1.5 - 0.025, tip1[1]*1.5 + 0.022, tip1[2]*1.5 + 0.098]
+```
+
+**이후**: INIT 시 `move_mocap_to_frame()`으로 구한 실제 tip 위치를 `base_pos`로 저장하고, 매 프레임 상대 변위를 더하는 방식으로 교체
+```python
+# base_pos: INIT 시 move_mocap_to_frame() 결과 저장
+base_pos = data.mocap_pos[:4].copy()
+
+# 매 프레임
+mocap_pos[i] = base_pos[i] + R_HAND_TO_WORLD @ delta_tip * SCALE
+```
+
+**이유**: 원본 오프셋은 다른 MJCF(AH_Right) 기준으로 calibrated된 값이라 newAH_mjcf_IK에서 그대로 사용하면 mocap 목표 위치가 실제 fingertip 위치와 무관하게 설정됨.
+
+### 2. 손 미감지 시 IK 중단
+
+`tip1 is None`이면 `mink.solve_ik()` 및 `integrate_inplace()` 호출을 건너뜀. `mocap_pos`와 관절각은 마지막 유효값으로 유지.
+
+### 3. R_HAND_TO_WORLD 회전 행렬 추가
+
+MediaPipe hand frame → MuJoCo world frame 변환을 명시적으로 분리.
+
+```python
+R_HAND_TO_WORLD = np.array([
+    [1,  0, 0],   # world x ← hand axis 0 (palm normal)
+    [0,  1, 0],   # world y ← hand axis 1 (index→pinky)
+    [0,  0, 1],   # world z ← hand axis 2 (finger direction)
+], dtype=float)
+```
+
+| hand frame axis | 의미 | world frame |
+|---|---|---|
+| axis 0 | palm normal | world +x |
+| axis 1 | index→pinky | world +y |
+| axis 2 | finger direction | world +z |
+
+※ 실제 로봇 자세에 따라 행 순서/부호 조정 필요 (캘리브레이션 포인트)
+
+### 4. neutral_tip 캘리브레이션
+
+**문제**: neutral 자세(손 편 상태)에서도 `FINGERTIP - MCP ≈ 5~7cm`의 tip 벡터가 존재하여, 그대로 더하면 mocap_pos가 항상 base_pos에서 크게 벗어남.
+
+**해결**: 프로그램 시작 후 **손이 최초 감지되는 순간**의 tip1~4를 `neutral_tip`으로 저장하고, 이후 변화량(`delta_tip = tip - neutral_tip`)만 적용.
+
+```python
+# 최초 감지 시
+neutral_tip = [tip1.copy(), tip2.copy(), tip3.copy(), tip4.copy()]
+# → [CALIB] neutral_tip 저장 완료 출력
+
+# 매 프레임
+delta_tip = tip - neutral_tip[i]
+mocap_pos[i] = base_pos[i] + R_HAND_TO_WORLD @ delta_tip * SCALE
+```
+
+`neutral_tip` 저장 전에는 IK도 실행하지 않음 (`neutral_tip is not None` 가드).
+
+### 5. SCALE
+
+`SCALE = 0.6` — 사람 손 최대 변위 ~6cm × 0.6 → 로봇 손 ~3.6cm 이동 목표. 실측 후 조정 예정.

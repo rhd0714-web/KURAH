@@ -10,9 +10,10 @@ services:
       - .:/workspace
 
     # ── 시리얼 디바이스 ────────────────────────────────────────────────────
-    devices:
-      - /dev/ttyUSB0:/dev/ttyUSB0   # SCS0009 (손가락 9 DoF)
-      - /dev/ttyUSB1:/dev/ttyUSB1   # STS3215 (팔 6 DoF)
+    # 서보 연결 시 아래 주석 해제
+    # devices:
+    #   - /dev/ttyUSB0:/dev/ttyUSB0   # SCS0009 (손가락 9 DoF)
+    #   - /dev/ttyUSB1:/dev/ttyUSB1   # STS3215 (팔 6 DoF)
 
     # ── 권한 ──────────────────────────────────────────────────────────────
     # dialout 그룹 없이 USB 시리얼 접근 보장
