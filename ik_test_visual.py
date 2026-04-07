@@ -29,6 +29,7 @@ from pathlib import Path
 MJCF_PATH = Path(__file__).parent / "newAH_mjcf_IK" / "scene.xml"
 DT = 0.01        # 100 Hz 목표
 CAM_INDEX = 0    # 웹캠 인덱스 — /dev/video6 확인됨 (안 열리면 7로 변경)
+DEBUG = False    # True: 터미널 로그 출력 / False: 로그 억제
 
 # ik_node.py 의 JOINT_NAMES 기준 — finger4_motor3 포함 총 9개
 # (mj_mink_right.py 는 finger4_motor3 없이 8개만 처리했으나 newAH 는 9 DoF)
@@ -51,7 +52,7 @@ mp_hands = mp.solutions.hands
 
 # ── MediaPipe 처리 (main.py 로직 그대로) ─────────────────────────────────
 
-def process_img(hand_proc, image, debug=False):
+def process_img(hand_proc, image, debug=True):
     """웹캠 프레임에서 tip 벡터 4개를 추출한다.
 
     Returns:
@@ -185,8 +186,9 @@ def write_mocap_pos(data, base_pos, neutral_tip, tip1, tip2, tip3, tip4):
         delta = tip - neutral_tip[i]
         delta = np.clip(delta, -0.15, 0.15)  # 15cm 이상 변화 무시
         data.mocap_pos[i] = base_pos[i] + R_HAND_TO_WORLD @ delta * SCALE
-        print(f"[MOCAP {i}] delta={np.round(delta,4).tolist()} "
-              f"→ pos={np.round(data.mocap_pos[i],4).tolist()}")
+        if DEBUG:
+            print(f"[MOCAP {i}] delta={np.round(delta,4).tolist()} "
+                  f"→ pos={np.round(data.mocap_pos[i],4).tolist()}")
 
 
 # ── 메인 ─────────────────────────────────────────────────────────────────
@@ -247,7 +249,7 @@ def main():
 
         while viewer.is_running():
             step_start = time.time()
-            debug = (frame_count % 30 == 0)
+            debug = DEBUG and (frame_count % 30 == 0)
             tip1 = tip2 = tip3 = tip4 = None
 
             # ── 카메라 프레임 처리 ────────────────────────────────────
@@ -301,7 +303,8 @@ def main():
 
                 # ── 관절각 터미널 출력 (디버그) — 총 9개 ──────────────
                 motor_pos = np.array([data.joint(jid).qpos[0] for jid in joint_ids])
-                print(f"joints(rad): {np.round(motor_pos, 3)}", end="\r")
+                if DEBUG:
+                    print(f"joints(rad): {np.round(motor_pos, 3)}", end="\r")
 
             # ── viewer 갱신 ───────────────────────────────────────────
             viewer.sync()
