@@ -45,6 +45,15 @@ except ImportError:
     HAS_REALSENSE = False
     print("pyrealsense2 not found — using webcam fallback (no depth)")
 
+try:
+    import rclpy
+    from rclpy.node import Node
+    from std_msgs.msg import Float64MultiArray
+    HAS_ROS2 = True
+except ImportError:
+    HAS_ROS2 = False
+    print("rclpy not found — ROS2 publishing disabled")
+
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
@@ -88,6 +97,14 @@ WEBCAM_INDEX = 6
 
 # IK loop rate — 200Hz is plenty, 1000Hz wastes CPU
 IK_RATE = 200.0
+
+# Actuated joint names in MJCF (order = motor_pos index sent over ROS2)
+JOINT_NAMES = [
+    "finger1_motor1", "finger1_motor2",
+    "finger2_motor1", "finger2_motor2",
+    "finger3_motor1", "finger3_motor2",
+    "finger4_motor3", "finger4_motor1", "finger4_motor2",
+]
 
 
 # ---------------------------------------------------------------------------
@@ -224,7 +241,10 @@ def compute_targets(lm_world):
 
     targets = []
     for i, tip_idx in enumerate(TIP_INDICES):
-        v = _lm_to_np(lm_world, tip_idx) - wrist  # wrist-relative
+        if i == 3:  # thumb: use CMC (landmark 1) as base for better range
+            v = _lm_to_np(lm_world, tip_idx) - _lm_to_np(lm_world, 1)
+        else:
+            v = _lm_to_np(lm_world, tip_idx) - wrist  # wrist-relative
         t = R @ v                                    # rotate to palm frame
         targets.append(t * SCALE + OFFSETS[i])
     return targets
@@ -453,10 +473,21 @@ class Calibrator:
 def main():
     global OFFSETS, SCALE
 
+    # --- ROS2 init ---
+    hand_pub = None
+    ros_node = None
+    if HAS_ROS2:
+        rclpy.init()
+        ros_node = Node("mediapipe_ik_node")
+        hand_pub = ros_node.create_publisher(Float64MultiArray, "/hand_commands", 10)
+
     model = mujoco.MjModel.from_xml_path(MODEL_PATH)
     configuration = mink.Configuration(model)
     model = configuration.model
     data  = configuration.data
+
+    joint_ids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, n)
+                 for n in JOINT_NAMES]
 
     posture_task = mink.PostureTask(model, cost=1e-2)
     tip_tasks = [
@@ -552,6 +583,13 @@ def main():
                 mujoco.mj_forward(model, data)
                 viewer.sync()
 
+                # --- ROS2 publish (hand tracking active only) ---
+                if targets is not None and hand_pub is not None:
+                    motor_pos = np.array([data.qpos[jid] for jid in joint_ids])
+                    msg = Float64MultiArray()
+                    msg.data = motor_pos.tolist()
+                    hand_pub.publish(msg)
+
                 if frame is not None:
                     cv2.imshow("Hand Tracking v4", frame)
                 key = cv2.waitKey(1) & 0xFF
@@ -575,6 +613,7 @@ def main():
                                        (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
                             cv2.imshow("Hand Tracking v4", f)
                         cv2.waitKey(1)
+                        viewer.sync()
                         if t is not None:
                             if calibrator.add(t):
                                 OFFSETS = calibrator.compute_offsets(initial_mocap_pos)
@@ -594,6 +633,8 @@ def main():
         finally:
             tracker.release()
             cv2.destroyAllWindows()
+            if HAS_ROS2 and rclpy.ok():
+                rclpy.shutdown()
 
 
 if __name__ == "__main__":
