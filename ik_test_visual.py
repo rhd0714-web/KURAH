@@ -201,10 +201,10 @@ def main():
 
     eq_task      = mink.EqualityConstraintTask(model, cost=1000.0)
     posture_task = mink.PostureTask(model, cost=1e-2)
-    task1 = mink.FrameTask('tip1', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
-    task2 = mink.FrameTask('tip2', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
-    task3 = mink.FrameTask('tip3', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
-    task4 = mink.FrameTask('tip4', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=1.0)
+    task1 = mink.FrameTask('tip1', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=0.3)
+    task2 = mink.FrameTask('tip2', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=0.3)
+    task3 = mink.FrameTask('tip3', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=0.3)
+    task4 = mink.FrameTask('tip4', 'site', position_cost=1.0, orientation_cost=0.0, lm_damping=0.3)
     tasks = [eq_task, posture_task, task1, task2, task3, task4]
 
     posture_task.set_target_from_configuration(configuration)

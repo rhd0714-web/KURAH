@@ -49,7 +49,7 @@ except ImportError:
 # Constants
 # ---------------------------------------------------------------------------
 
-MODEL_PATH = "/home/jaemin/다운로드/newAH_v1/scene.xml"
+MODEL_PATH = "/home/rhd0714/KURAH/newAH_mjcf_IK/scene.xml"
 
 # Global scale: world_landmarks are in meters already, but the robot model
 # may use a different scale. Tune this if the fingers move too much or too little.
