@@ -8,8 +8,8 @@ Side = 1 # 1=> Right Hand // 2=> Left Hand
 
 
 #Speed
-MaxSpeed = 7
-CloseSpeed = 3
+MaxSpeed = 10
+CloseSpeed = 5
 
 #Fingers middle poses
 MiddlePos = [3, 0, -5, -8, -2, 5, -12, 0] # replace values by your calibration results

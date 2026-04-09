@@ -73,7 +73,8 @@ INDEX_MCP = 5
 MID_MCP   = 9
 RING_MCP  = 13
 PINKY_MCP = 17
-TIP_INDICES = [8, 12, 16, 4]  # index, middle, ring, thumb
+TIP_INDICES = [8, 12, 16, 4]   # index, middle, ring, thumb tip
+MCP_INDICES = [5, 9, 13, 2]   # index, middle, ring, thumb MCP
 
 # --- Adaptive smoothing ---
 # Alpha varies between ALPHA_MIN (stationary) and ALPHA_MAX (fast movement)
@@ -237,14 +238,9 @@ def compute_targets(lm_world):
     if R is None:
         return None
 
-    wrist = _lm_to_np(lm_world, WRIST)
-
     targets = []
-    for i, tip_idx in enumerate(TIP_INDICES):
-        if i == 3:  # thumb: use CMC (landmark 1) as base for better range
-            v = _lm_to_np(lm_world, tip_idx) - _lm_to_np(lm_world, 1)
-        else:
-            v = _lm_to_np(lm_world, tip_idx) - wrist  # wrist-relative
+    for i, (tip_idx, mcp_idx) in enumerate(zip(TIP_INDICES, MCP_INDICES)):
+        v = _lm_to_np(lm_world, tip_idx) - _lm_to_np(lm_world, mcp_idx)
         t = R @ v                                    # rotate to palm frame
         targets.append(t * SCALE + OFFSETS[i])
     return targets
@@ -553,6 +549,7 @@ def main():
         smoother.reset()
 
         # --- Main loop ---
+        publish_counter = 0
         try:
             while viewer.is_running():
                 targets, frame = tracker.get()
@@ -583,12 +580,19 @@ def main():
                 mujoco.mj_forward(model, data)
                 viewer.sync()
 
-                # --- ROS2 publish (hand tracking active only) ---
-                if targets is not None and hand_pub is not None:
-                    motor_pos = np.array([data.qpos[jid] for jid in joint_ids])
+                # --- ROS2 publish (hand tracking active only, 40Hz) ---
+                publish_counter += 1
+                if targets is not None and hand_pub is not None and publish_counter % 5 == 0:
+                    motor_pos = np.array([data.qpos[model.jnt_qposadr[jid]] for jid in joint_ids])
+                    if debug:
+                        labels = ["f1m1","f1m2","f2m1","f2m2","f3m1","f3m2","f4m3","f4m1","f4m2"]
+                        vals = " ".join(f"{l}={v:+.2f}" for l, v in zip(labels, motor_pos))
+                        print(f"[MOTOR] {vals}")
                     msg = Float64MultiArray()
                     msg.data = motor_pos.tolist()
                     hand_pub.publish(msg)
+                if ros_node is not None:
+                    rclpy.spin_once(ros_node, timeout_sec=0)
 
                 if frame is not None:
                     cv2.imshow("Hand Tracking v4", frame)
