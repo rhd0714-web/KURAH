@@ -93,7 +93,7 @@ CALIBRATION_FRAMES = 15  # average this many frames for stable offsets
 RS_WIDTH  = 640
 RS_HEIGHT = 480
 RS_FPS    = 30
-WEBCAM_INDEX = 6
+WEBCAM_INDEX = 0
 
 # IK loop rate — 200Hz is plenty, 1000Hz wastes CPU
 IK_RATE = 200.0
@@ -259,13 +259,20 @@ class HandTracker:
 
     def __init__(self):
         if HAS_REALSENSE:
-            self._pipeline = rs.pipeline()
-            config = rs.config()
-            config.enable_stream(rs.stream.color, RS_WIDTH, RS_HEIGHT, rs.format.bgr8, RS_FPS)
-            # Enable depth in case we need it later (SO-ARM wrist tracking)
-            config.enable_stream(rs.stream.depth, RS_WIDTH, RS_HEIGHT, rs.format.z16, RS_FPS)
-            self._pipeline.start(config)
-            self._use_rs = True
+            try:
+                self._pipeline = rs.pipeline()
+                config = rs.config()
+                config.enable_stream(rs.stream.color, RS_WIDTH, RS_HEIGHT, rs.format.bgr8, RS_FPS)
+                # Enable depth in case we need it later (SO-ARM wrist tracking)
+                config.enable_stream(rs.stream.depth, RS_WIDTH, RS_HEIGHT, rs.format.z16, RS_FPS)
+                self._pipeline.start(config)
+                self._use_rs = True
+            except RuntimeError:
+                print("RealSense device not found — falling back to webcam")
+                self._use_rs = False
+                self._cap = cv2.VideoCapture(WEBCAM_INDEX)
+                if not self._cap.isOpened():
+                    raise RuntimeError(f"Cannot open camera {WEBCAM_INDEX}")
         else:
             self._cap = cv2.VideoCapture(WEBCAM_INDEX)
             if not self._cap.isOpened():
