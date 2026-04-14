@@ -35,7 +35,6 @@ import cv2
 import mediapipe as mp
 import mink
 import mujoco
-import mujoco.viewer
 import numpy as np
 
 try:
@@ -503,142 +502,204 @@ def main():
     rate     = RateLimiter(IK_RATE)
     debug    = False
 
-    with mujoco.viewer.launch_passive(model, data) as viewer:
-        posture_task.set_target_from_configuration(configuration)
-        for mocap, tip in zip(mocap_names, tip_names):
-            mink.move_mocap_to_frame(model, data, mocap, tip, "site")
+    posture_task.set_target_from_configuration(configuration)
+    for mocap, tip in zip(mocap_names, tip_names):
+        mink.move_mocap_to_frame(model, data, mocap, tip, "site")
 
-        initial_mocap_pos = [data.mocap_pos[i].copy() for i in range(4)]
+    initial_mocap_pos = [data.mocap_pos[i].copy() for i in range(4)]
 
-        print("=" * 60)
-        print("v4: world_landmarks + Mink IK + adaptive smoothing")
-        print("=" * 60)
-        print("  손을 평평하게 펴서 카메라에 보여주세요")
-        print(f"  ({CALIBRATION_FRAMES}프레임 평균으로 캘리브레이션)")
-        print("  C — 재캘리브레이션    D — 디버그")
-        print("  +/- — 스케일 조정    Q — 종료\n")
+    print("=" * 60)
+    print("v4: world_landmarks + Mink IK + adaptive smoothing")
+    print("=" * 60)
+    print("  손을 평평하게 펴서 카메라에 보여주세요")
+    print(f"  ({CALIBRATION_FRAMES}프레임 평균으로 캘리브레이션)")
+    print("  C — 재캘리브레이션    D — 디버그")
+    print("  +/- — 스케일 조정    Q — 종료\n")
 
-        # --- Multi-frame calibration ---
-        calibrator = Calibrator()
-        calibrated = False
-        print("평평한 손을 카메라에 보여주세요...")
+    # --- Multi-frame calibration ---
+    calibrator = Calibrator()
+    calibrated = False
+    print("평평한 손을 카메라에 보여주세요...")
 
-        while viewer.is_running() and not calibrated:
-            targets, frame = tracker.get()
-            if frame is not None:
-                remaining = CALIBRATION_FRAMES - len(calibrator.collected)
-                cv2.putText(frame, f"Calibrating... {remaining} frames left",
-                           (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
-                cv2.imshow("Hand Tracking v4", frame)
-            k = cv2.waitKey(1) & 0xFF
-            if k == ord("q"):
-                tracker.release()
-                cv2.destroyAllWindows()
-                return
-
-            if targets is not None:
-                done = calibrator.add(targets)
-                if done:
-                    OFFSETS = calibrator.compute_offsets(initial_mocap_pos)
-                    print("캘리브레이션 완료! (평균 OFFSETS):")
-                    for i, lbl in enumerate(["index", "middle", "ring", "thumb"]):
-                        print(f"  {lbl}: [{OFFSETS[i][0]:+.4f}, {OFFSETS[i][1]:+.4f}, {OFFSETS[i][2]:+.4f}]")
-                    calibrated = True
-
-        viewer.sync()
-        smoother.reset()
-
-        # --- Main loop ---
-        publish_counter = 0
-        try:
-            while viewer.is_running():
-                targets, frame = tracker.get()
-
-                if targets is not None:
-                    filtered = smoother.update(targets)
-                    for i, pos in enumerate(filtered):
-                        data.mocap_pos[i] = pos
-
-                    if debug:
-                        labels = ["idx", "mid", "rng", "thm"]
-                        parts = []
-                        for i in range(4):
-                            rej = "R" if smoother.reject_count[i] > 0 else " "
-                            jump = np.linalg.norm(targets[i] - smoother.prev[i]) if smoother.prev[i] is not None else 0
-                            # Show adaptive alpha
-                            speed_ratio = min(jump / SPEED_SATURATION, 1.0)
-                            alpha = ALPHA_MIN + (ALPHA_MAX - ALPHA_MIN) * speed_ratio
-                            parts.append(f"{rej}{labels[i]} a={alpha:.2f}")
-                        print("  " + "  ".join(parts))
-
-                # IK
-                for task, mocap in zip(tip_tasks, mocap_names):
-                    task.set_target(mink.SE3.from_mocap_name(model, data, mocap))
-
-                vel = mink.solve_ik(configuration, tasks, rate.dt, "quadprog", 1e-5)
-                configuration.integrate_inplace(vel, rate.dt)
-                mujoco.mj_forward(model, data)
-                viewer.sync()
-
-                # --- ROS2 publish (hand tracking active only, 40Hz) ---
-                publish_counter += 1
-                if targets is not None and hand_pub is not None and publish_counter % 5 == 0:
-                    motor_pos = np.array([data.qpos[model.jnt_qposadr[jid]] for jid in joint_ids])
-                    if debug:
-                        labels = ["f1m1","f1m2","f2m1","f2m2","f3m1","f3m2","f4m3","f4m1","f4m2"]
-                        vals = " ".join(f"{l}={v:+.2f}" for l, v in zip(labels, motor_pos))
-                        print(f"[MOTOR] {vals}")
-                    msg = Float64MultiArray()
-                    msg.data = motor_pos.tolist()
-                    hand_pub.publish(msg)
-                if ros_node is not None:
-                    rclpy.spin_once(ros_node, timeout_sec=0)
-
-                if frame is not None:
-                    cv2.imshow("Hand Tracking v4", frame)
-                key = cv2.waitKey(1) & 0xFF
-                if key == ord("q"):
-                    break
-                if key == ord("d"):
-                    debug = not debug
-                    print(f"Debug {'ON' if debug else 'OFF'}")
-                if key == ord("c"):
-                    # Recalibrate
-                    print("재캘리브레이션 시작... 손을 평평하게 펴주세요")
-                    OFFSETS = [np.zeros(3) for _ in range(4)]
-                    calibrator.reset()
-                    smoother.reset()
-                    recal_done = False
-                    while viewer.is_running() and not recal_done:
-                        t, f = tracker.get()
-                        if f is not None:
-                            remaining = CALIBRATION_FRAMES - len(calibrator.collected)
-                            cv2.putText(f, f"Recalibrating... {remaining}",
-                                       (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
-                            cv2.imshow("Hand Tracking v4", f)
-                        cv2.waitKey(1)
-                        viewer.sync()
-                        if t is not None:
-                            if calibrator.add(t):
-                                OFFSETS = calibrator.compute_offsets(initial_mocap_pos)
-                                print("재캘리브레이션 완료!")
-                                recal_done = True
-                if key == ord("+") or key == ord("="):
-                    SCALE *= 1.1
-                    print(f"SCALE = {SCALE:.2f}")
-                if key == ord("-"):
-                    SCALE /= 1.1
-                    print(f"SCALE = {SCALE:.2f}")
-
-                rate.sleep()
-
-        except KeyboardInterrupt:
-            print("\nExiting...")
-        finally:
+    while not calibrated:
+        targets, frame = tracker.get()
+        if frame is not None:
+            remaining = CALIBRATION_FRAMES - len(calibrator.collected)
+            cv2.putText(frame, f"Calibrating... {remaining} frames left",
+                       (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+            cv2.imshow("Hand Tracking v4", frame)
+        k = cv2.waitKey(1) & 0xFF
+        if k == ord("q"):
             tracker.release()
             cv2.destroyAllWindows()
-            if HAS_ROS2 and rclpy.ok():
-                rclpy.shutdown()
+            return
+
+        if targets is not None:
+            done = calibrator.add(targets)
+            if done:
+                OFFSETS = calibrator.compute_offsets(initial_mocap_pos)
+                print("캘리브레이션 완료! (평균 OFFSETS):")
+                for i, lbl in enumerate(["index", "middle", "ring", "thumb"]):
+                    print(f"  {lbl}: [{OFFSETS[i][0]:+.4f}, {OFFSETS[i][1]:+.4f}, {OFFSETS[i][2]:+.4f}]")
+                calibrated = True
+
+    smoother.reset()
+
+    # --- IK thread shared state ---
+    _ik_lock = threading.Lock()
+    _latest_qpos = None
+    _latest_filtered = None  # written by main loop, read by IK thread
+    _ik_running = True
+
+    def _ik_worker():
+        nonlocal _latest_qpos, _ik_running
+        ik_rate = RateLimiter(IK_RATE)
+        while _ik_running:
+            with _ik_lock:
+                filtered = _latest_filtered
+            if filtered is None:
+                time.sleep(0.001)
+                continue
+
+            # Update mocap targets from latest filtered fingertip positions
+            for i, pos in enumerate(filtered):
+                data.mocap_pos[i] = pos
+
+            # IK solve
+            for task, mocap in zip(tip_tasks, mocap_names):
+                task.set_target(mink.SE3.from_mocap_name(model, data, mocap))
+
+            vel = mink.solve_ik(configuration, tasks, ik_rate.dt, "quadprog", 1e-3)
+            configuration.integrate_inplace(vel, ik_rate.dt)
+            mujoco.mj_forward(model, data)
+
+            qpos = np.array([data.qpos[model.jnt_qposadr[jid]] for jid in joint_ids])
+            with _ik_lock:
+                _latest_qpos = qpos
+
+            ik_rate.sleep()
+
+    ik_thread = threading.Thread(target=_ik_worker, daemon=True)
+    ik_thread.start()
+
+    # --- Main loop ---
+    _running = True
+    publish_counter = 0
+    last_motor_pos = None
+    _recal_active = False
+    _DISPLAY_HZ = 30.0
+    _display_interval = 1.0 / _DISPLAY_HZ
+    _last_display_t = 0.0
+    _loop_count = 0
+    _loop_start = time.time()
+    _t_spin = _t_waitkey = _t_sleep = 0.0
+    try:
+        while _running:
+            targets, frame = tracker.get()
+
+            if _recal_active and targets is not None:
+                if calibrator.add(targets):
+                    OFFSETS = calibrator.compute_offsets(initial_mocap_pos)
+                    _recal_active = False
+                    smoother.reset()
+                    with _ik_lock:
+                        _latest_filtered = None
+                    print("재캘리브레이션 완료!")
+
+            if targets is not None:
+                filtered = smoother.update(targets)
+                with _ik_lock:
+                    _latest_filtered = filtered
+
+                if debug:
+                    labels = ["idx", "mid", "rng", "thm"]
+                    parts = []
+                    for i in range(4):
+                        rej = "R" if smoother.reject_count[i] > 0 else " "
+                        jump = np.linalg.norm(targets[i] - smoother.prev[i]) if smoother.prev[i] is not None else 0
+                        speed_ratio = min(jump / SPEED_SATURATION, 1.0)
+                        alpha = ALPHA_MIN + (ALPHA_MAX - ALPHA_MIN) * speed_ratio
+                        parts.append(f"{rej}{labels[i]} a={alpha:.2f}")
+                    print("  " + "  ".join(parts))
+
+            # Pull latest IK result for publish
+            with _ik_lock:
+                if _latest_qpos is not None:
+                    last_motor_pos = _latest_qpos.copy()
+
+            # --- ROS2 publish (hand lost → hold last pose) ---
+            publish_counter += 1
+            if publish_counter % 1 == 0 and hand_pub is not None and last_motor_pos is not None:
+                if debug:
+                    labels = ["f1m1","f1m2","f2m1","f2m2","f3m1","f3m2","f4m3","f4m1","f4m2"]
+                    vals = " ".join(f"{l}={v:+.2f}" for l, v in zip(labels, last_motor_pos))
+                    print(f"[MOTOR] {vals}")
+                msg = Float64MultiArray()
+                msg.data = last_motor_pos.tolist()
+                hand_pub.publish(msg)
+                _t0 = time.perf_counter()
+                rclpy.spin_once(ros_node, timeout_sec=0)
+                _t_spin += time.perf_counter() - _t0
+
+            # --- Display gate: cv2 at 30Hz ---
+            _now = time.perf_counter()
+            _do_display = (_now - _last_display_t) >= _display_interval
+            if _do_display:
+                if frame is not None:
+                    if _recal_active:
+                        remaining = CALIBRATION_FRAMES - len(calibrator.collected)
+                        cv2.putText(frame, f"Recalibrating... {remaining} frames left",
+                                    (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+                    cv2.imshow("Hand Tracking v4", frame)
+                _t0 = time.perf_counter()
+                key = cv2.waitKey(1) & 0xFF
+                _t_waitkey += time.perf_counter() - _t0
+                _last_display_t = _now
+            else:
+                key = 0xFF
+
+            if key == ord("q"):
+                _running = False
+                break
+            if key == ord("d"):
+                debug = not debug
+                print(f"Debug {'ON' if debug else 'OFF'}")
+            if key == ord("c"):
+                print("재캘리브레이션 시작... 손을 평평하게 펴주세요")
+                OFFSETS = [np.zeros(3) for _ in range(4)]
+                calibrator.reset()
+                smoother.reset()
+                _recal_active = True
+            if key == ord("+") or key == ord("="):
+                SCALE *= 1.1
+                print(f"SCALE = {SCALE:.2f}")
+            if key == ord("-"):
+                SCALE /= 1.1
+                print(f"SCALE = {SCALE:.2f}")
+
+            _t0 = time.perf_counter()
+            rate.sleep()
+            _t_sleep += time.perf_counter() - _t0
+
+            _loop_count += 1
+            if _loop_count % 20 == 0:
+                _elapsed = time.time() - _loop_start
+                print(f"[LOOP] 실제 Hz: {100/_elapsed:.1f}, 경과: {_elapsed:.2f}s")
+                print(f"[TIMING/100loop] spin={_t_spin*1000:.1f}ms  "
+                      f"waitKey={_t_waitkey*1000:.1f}ms  sleep={_t_sleep*1000:.1f}ms")
+                _loop_start = time.time()
+                _loop_count = 0
+                _t_spin = _t_waitkey = _t_sleep = 0.0
+
+    except KeyboardInterrupt:
+        print("\nExiting...")
+    finally:
+        _ik_running = False
+        ik_thread.join(timeout=1.0)
+        tracker.release()
+        cv2.destroyAllWindows()
+        if HAS_ROS2 and rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":

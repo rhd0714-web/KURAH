@@ -82,18 +82,18 @@ class ServoDriverNode(Node):
     def __init__(self, scs: Scs0009PyController):
         super().__init__("servo_driver_node")
         self._scs = scs
-        self.create_subscription(
-            Float64MultiArray,
-            "/hand_commands",
-            self._hand_cb,
-            10,
-        )
         # Set speed once at startup — no need to repeat every callback
         try:
             scs.sync_write_goal_speed(SERVO_IDS, [SERVO_SPEED] * 9)
             self.get_logger().info(f"Servo speed set to {SERVO_SPEED}")
         except Exception as e:
             self.get_logger().error(f"Failed to set servo speed: {e}")
+        self.create_subscription(
+            Float64MultiArray,
+            "/hand_commands",
+            self._hand_cb,
+            10,
+        )
         self.get_logger().info("ServoDriverNode ready — listening on /hand_commands")
 
     def _hand_cb(self, msg: Float64MultiArray):
