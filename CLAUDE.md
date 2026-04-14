@@ -240,8 +240,9 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 
 ## 프로젝트 목적
 AmazingHand 원본 레포의 dora/MuJoCo 기반 파이프라인을 제거하고
-Mink IK + UDP 소켓 + Python으로 재구성.
-ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모터 제어) UDP 소켓 통신.
+Mink IK + ROS2 topic + Python으로 재구성.
+ROS2 기반. 노트북(IK 계산) ↔ 라즈베리파이(모터 제어) ROS2 topic 통신.
+MuJoCo viewer는 별도 mujoco_replay_node.py로 분리.
 
 손(AmazingHand) 9 DoF만 IK 적용.
 팔 6 DoF는 실제 로봇 팔을 손으로 직접 움직여 관절각 기록 → BC 학습.
@@ -250,17 +251,21 @@ ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모�
 
 ## 전체 파이프라인 구조
 
-### Phase 1 (지금 — 손 IK 테스트)
+### Phase 1 (완료 — 손 IK 텔레오퍼레이션)
 ```
-[노트북] ik_test_visual.py
-  MediaPipe 웹캠 → tip 벡터 추출
-        ↓
-  Mink QP IK → 손 관절각 [9개]
-        ↓
-  MuJoCo passive viewer 시각화
-        ↓ UDP 소켓 (포트 5005)
-[라즈베리파이] servo_controller.py
-  손 관절각 9개 수신 → SCS0009 제어
+[노트북] mediapipe_new.py
+  HandTracker 스레드: RealSense/웹캠 → MediaPipe → tip 벡터
+        ↓ (공유변수 _latest_filtered)
+  _ik_worker 스레드 @ 200Hz: mocap_pos → Mink QP IK → qpos[9]
+        ↓ (공유변수 _latest_qpos)
+  메인 루프: ROS2 publish → /hand_commands (Float64MultiArray[9])
+        ↓ ROS2 topic
+[라즈베리파이] servo_driver_node.py
+  /hand_commands 구독 → CTRL_RANGE 클리핑 + SERVO_OFFSET + SERVO_DIRECTION
+  → sync_write_goal_position → SCS0009 서보 9개
+
+[선택] mujoco_replay_node.py
+  /hand_commands 구독 → data.qpos 대입 → viewer.sync() @ 30Hz
 ```
 
 ### Phase 2 (데모 수집 + BC 학습)
@@ -281,9 +286,9 @@ ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모�
 ```
 [노트북] bc_inference.py
   BC 정책 → 손 관절각 [9개] + 팔 관절각 [6개] 동시 출력
-        ↓ UDP 소켓 (포트 5005)
-[라즈베리파이] servo_controller.py
-  관절각 15개 수신 → SCS0009 (손) + STS3215 (팔) 동시 제어
+        ↓ ROS2 topic
+[라즈베리파이] servo_driver_node.py
+  관절각 수신 → SCS0009 (손) + STS3215 (팔) 동시 제어
 ```
 
 ---
@@ -293,25 +298,32 @@ ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모�
 ### 노트북
 | 파일 | 단계 | 역할 |
 |------|------|------|
-| ik_test_visual.py | Phase 1 (진행 중) | MediaPipe + Mink IK + MuJoCo 뷰어 + 소켓 송신 |
+| mediapipe_new.py | Phase 1 (완료) | MediaPipe + Mink IK + ROS2 publish (멀티스레드) |
+| mujoco_replay_node.py | Phase 1 (완료) | /hand_commands 구독 → MuJoCo viewer 재생 |
+| ik_test_visual.py | Phase 1 (레거시) | 웹캠 단독 테스트용 (ROS2 미사용) |
 | data_collector.py | Phase 2 | 손+팔 데모 데이터 수집 및 동기화 저장 |
 | bc_train.py | Phase 2 | 수집 데이터로 BC 학습 |
-| bc_inference.py | Phase 2 이후 | BC 정책 실행 + 소켓 송신 |
+| bc_inference.py | Phase 2 이후 | BC 정책 실행 + ROS2 publish |
 
 ### 라즈베리파이
 | 파일 | 역할 |
 |------|------|
-| servo_controller.py | 소켓 수신 → SCS0009 + STS3215 제어 |
+| servo_driver_node.py | /hand_commands 구독 → SCS0009 + STS3215 제어 |
 
 ---
 
 ## Phase 1 남은 작업
 
-- [ ] **UDP 소켓 송신 코드 추가** — ik_test_visual.py에 손 관절각 9개를 라즈베리파이로 전송하는 소켓 송신 루프 추가
-- [ ] **MuJoCo 내 손가락 움직임 바운더리 개선** — 손가락 굽힘 및 사이드 움직임 시 로봇 핸드가 충분히 움직이지 않는 문제. IK 문제일 수도, 아닐 수도 있음. 아래 순서로 원인 특정:
-  1. **SCALE** — 현재 `0.6`. 사람 손 delta 크기 대비 로봇 손 응답 범위 확인 후 조정
-  2. **actuator range** — MJCF actuator ctrlrange가 home pose 기준 좁게 잡혀 있을 가능성. 실제 가동 범위 재확인 필요 (newAH_mjcf_IK/progress.md 항목)
-  3. **R_HAND_TO_WORLD** — MediaPipe hand frame → MuJoCo world frame 축 매핑이 굽힘/사이드 방향을 제대로 전달하지 못할 가능성. 특히 굽힘(z축)과 사이드(y축) 방향 부호/순서 점검
+- [x] Mink IK → ROS2 publish 연결 (mediapipe_new.py 완성)
+- [x] MuJoCo viewer 분리 (mujoco_replay_node.py 완성)
+- [x] AdaptiveSmoother (속도 기반 EMA) 구현
+- [x] 15프레임 평균 Calibrator 클래스 구현
+- [x] IK 200Hz 독립 스레드 구현
+- [ ] **SERVO_OFFSET 나머지 6개 실측 캘리브레이션** — 현재 인덱스 [1],[3],[5]만 채워짐. [0],[2],[4],[6],[7],[8] 미측정
+- [ ] **SERVO_DIRECTION 실물 방향 전체 검증** — 특히 finger4_motor3 ([6] 인덱스)
+- [ ] **라즈베리파이 ROS2 배포 및 실물 통신 테스트**
+- [ ] **SCALE 실측 조정** — 현재 1.0. 손가락 움직임 범위 확인 후 조정
+- [ ] **actuator range 초기자세 기준 재설정** — progress.md 기존 이슈 #1
 
 ---
 
@@ -326,48 +338,26 @@ ROS2 미사용. 노트북(IK 계산 + MuJoCo 뷰어) ↔ 라즈베리파이(모�
 
 ---
 
-## 소켓 통신 스펙
+## ROS2 통신 스펙
 
 | 항목 | 내용 |
 |------|------|
-| 프로토콜 | UDP |
-| 포트 | 5005 |
+| 미들웨어 | ROS2 (Humble 이상) |
+| topic | /hand_commands |
+| 메시지 타입 | std_msgs/Float64MultiArray |
+| 데이터 | 손 관절각 9개 (float64, JOINT_NAMES 순서) |
 | 통신 매체 | 유선 이더넷 권장 / WiFi 5GHz 가능 |
 
-### Phase 1~2: 손만 전송 (9개)
 ```python
-# [노트북] 송신
-import socket, numpy as np
+# [노트북] 송신 (mediapipe_new.py)
+from std_msgs.msg import Float64MultiArray
+msg = Float64MultiArray()
+msg.data = qpos[:9].tolist()
+pub.publish(msg)
 
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-RPI_IP   = "192.168.0.2"   # 라즈베리파이 IP — 실측 후 교체 필수
-RPI_PORT = 5005
-
-hand_angles = np.zeros(9, dtype=np.float32)
-sock.sendto(hand_angles.tobytes(), (RPI_IP, RPI_PORT))
-
-# [라즈베리파이] 수신
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-sock.bind(("0.0.0.0", 5005))
-data, _ = sock.recvfrom(1024)
-hand_angles = np.frombuffer(data, dtype=np.float32)  # [9]
-```
-
-### Phase 2 이후: 손+팔 동시 전송 (15개)
-```python
-# [노트북] 송신
-joint_angles = np.zeros(15, dtype=np.float32)  # 손 9 + 팔 6
-sock.sendto(joint_angles.tobytes(), (RPI_IP, RPI_PORT))
-
-# [라즈베리파이] 수신 및 분리
-data, _ = sock.recvfrom(1024)
-joint_angles = np.frombuffer(data, dtype=np.float32)
-hand_angles = joint_angles[:9]   # → SCS0009
-arm_angles  = joint_angles[9:]   # → STS3215
-
-# 수신 크기로 Phase 자동 구분
-# len(joint_angles) == 9  → 손만 (Phase 1~2)
-# len(joint_angles) == 15 → 손+팔 (BC 배포 이후)
+# [라즈베리파이] 수신 (servo_driver_node.py)
+def _hand_cb(self, msg):
+    angles = list(msg.data)  # [9], JOINT_NAMES 순서
 ```
 
 ---
@@ -397,15 +387,18 @@ arm_angles  = joint_angles[9:]   # → STS3215
 | [7] | 8 | 엄지 | motor2 (side) |
 | [8] | 9 | 엄지 | motor3 (roll) |
 
+※ servo_driver_node.py의 SERVO_IDS = [1,2,3,4,5,6,9,7,8] — JOINT_NAMES 순서 기준
+
 ---
 
 ## 서보 제어
 
 ```python
-# SCS0009 (손가락 9개) — 노트북 또는 라즈베리파이
-from rustypot import Scs0009PyController
-c = Scs0009PyController(serial_port="/dev/ttyUSB0", baudrate=1000000)
-MiddlePos = [3, 0, -5, -8, -2, 5, -12, 0, 0]  # 실측 후 교체 필수
+# SCS0009 (손가락 9개) — 라즈베리파이 servo_driver_node.py
+from scservo_sdk import ...
+SERVO_IDS = [1, 2, 3, 4, 5, 6, 9, 7, 8]  # JOINT_NAMES 인덱스 순서
+SERVO_OFFSET = [0, +0.243, 0, +0.177, 0, +0.268, 0, 0, 0]  # 실측값 일부. 나머지 캘리브 필요
+SERVO_DIRECTION = [1, 1, 1, 1, 1, 1, 1, -1, -1]
 
 # STS3215 (팔 6 DoF) — 라즈베리파이
 from scservo_sdk import PortHandler, sms_sts
@@ -418,33 +411,37 @@ port = PortHandler("/dev/ttyUSB1")
 
 ```
 # 노트북
-mujoco>=3.3.2        # Mink 의존성 (시뮬레이터 아님, 모델 로딩 + passive viewer용)
+mujoco>=3.3.2        # Mink 의존성 (모델 로딩 + passive viewer용)
 mink>=0.0.11
 qpsolvers[quadprog]>=4.7.1
 mediapipe>=0.10.14
 opencv-python>=4.8.0
 numpy>=1.26
 scipy>=1.12
-socket                # 파이썬 기본 내장
+pyrealsense2          # RealSense D455 (웹캠 fallback 지원)
+ros2 (Humble 이상)
+rclpy
+std_msgs
 
 # 라즈베리파이
-rustypot              # SCS0009 제어
-ftservo-python-sdk    # STS3215 제어
+scservo-sdk           # SCS0009 + STS3215 제어
 numpy>=1.26
-socket                # 파이썬 기본 내장
+ros2 (Humble 이상)
+rclpy
+std_msgs
 ```
 
 ---
 
 ## 주의사항
 
-1. MiddlePos[9] 반드시 실물 캘리브레이션 후 교체 (틀리면 서보 손상)
+1. SERVO_OFFSET 미실측 항목(인덱스 0,2,4,6,7,8)은 실물 테스트 전 반드시 캘리브레이션 필요 (틀리면 서보 손상)
 2. mocap_pos 오프셋(SCALE, R_HAND_TO_WORLD) 손목 추가 후 재보정 필요
 3. SCS0009 + STS3215 USB 포트 물리 분리 필수 (/dev/ttyUSB0, /dev/ttyUSB1)
 4. finger4_motor3 관절 이름은 MJCF 실제 이름으로 확인 필요
 5. 관절각 추출 시 `data.qpos[jid]` 사용 (`data.joint(name)` 방식 사용 금지)
-6. RPI_IP는 실제 라즈베리파이 IP로 교체 필수 (현재 192.168.0.2는 예시)
-7. 유선 이더넷 권장. WiFi 사용 시 반드시 5GHz 대역 사용
+6. ROS2_DOMAIN_ID 노트북/라즈베리파이 양쪽에서 일치시킬 것
+7. SERVO_DIRECTION 실물 방향 전체 검증 필수 (특히 finger4_motor3)
 8. 팔 데이터 수집은 STS3215 passive 모드(토크 오프)로 직접 움직이며 관절각 기록
 9. 손 BC + 팔 BC 동시 실행 시 타임스탬프 동기화 필수
    → data_collector.py에서 공통 타임스탬프 기준으로 저장
@@ -456,4 +453,4 @@ socket                # 파이썬 기본 내장
 ## 환경
 
 Python: 3.10
-IK 주기: 100Hz
+IK 주기: 200Hz (_ik_worker 독립 스레드)

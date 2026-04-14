@@ -26,6 +26,14 @@
 | keyframe (home pose) 추가 | ✅ |
 | actuator range 초기자세 기준 재설정 | 🔲 |
 | 재료(mass) 미설정 파트 처리 | 🔲 |
+| mediapipe_new.py v4 (멀티스레드 + ROS2) | ✅ |
+| servo_driver_node.py 구현 | ✅ |
+| mujoco_replay_node.py 구현 | ✅ |
+| ROS2 topic 기반 통신 구조 확립 | ✅ |
+| SERVO_OFFSET 일부 캘리브레이션 ([1],[3],[5]) | ✅ |
+| SERVO_OFFSET 나머지 캘리브레이션 ([0],[2],[4],[6],[7],[8]) | 🔲 |
+| SERVO_DIRECTION 실물 검증 | 🔲 |
+| 라즈베리파이 ROS2 배포 테스트 | 🔲 |
 
 ---
 
@@ -118,6 +126,10 @@ onshape-to-robot .
 1. **actuator range 재설정** — 현재 onshape 절대좌표 기준. home pose 기준 상대값으로 바꿔야 함 (finger2_motor2, finger3_motor1이 home 값과 많이 어긋남)
 2. **mass 미설정 파트** — SCS0009, RHandPlatev2, Finger_Frame 등 WARNING 파트들 Onshape에서 재료 지정 필요
 3. **gimbal equality 불안정** — equality solref/solimp 값 추가 튜닝 필요할 수 있음
+4. **SERVO_OFFSET 미실측** — 인덱스 [0],[2],[4],[6],[7],[8] 아직 캘리브레이션 안 됨. 실물 테스트 전 필수
+5. **SERVO_DIRECTION 실물 검증** — 현재 [1,1,1,1,1,1,1,-1,-1] 추정값. 전체 방향 실물 확인 필요
+6. **IK 레이턴시 측정** — _ik_worker(200Hz) ↔ servo_driver_node 루프 간 end-to-end 지연 미측정
+7. **라즈베리파이 ROS2 통신 검증** — 실제 환경에서 /hand_commands topic end-to-end 테스트 미완료
 
 ---
 
@@ -126,8 +138,108 @@ onshape-to-robot .
 1. [ ] actuator range 초기자세 기준 재설정
 2. [ ] Onshape 파트 재료 지정 → 재export
 3. [x] MuJoCo viewer에서 전체 관절 IK 동작 검증 (Mink IK)
-4. [x] MediaPipe(핸드 트래킹) → Mink IK 연동 테스트 (`ik_test_visual.py`)
-5. [ ] 실제 로봇 하드웨어 배포 및 제어 루프 구축
+4. [x] MediaPipe → Mink IK 연동 (mediapipe_new.py v4 완성)
+5. [x] ROS2 topic 기반 통신 구조 확립
+6. [ ] SERVO_OFFSET 나머지 실측 캘리브레이션 (E)
+7. [ ] SERVO_DIRECTION 실물 방향 검증 (E)
+8. [ ] 라즈베리파이 ROS2 배포 + servo_driver_node.py 실물 테스트 (B+E)
+9. [ ] mujoco_replay_node.py로 IK 동작 전체 육안 검증 (A+B)
+10. [ ] Phase 2: data_collector.py 구현 (A+B+D)
+
+---
+
+## 현재 아키텍처 (2026-04-14 기준)
+
+```
+[RealSense D455 / 웹캠]
+        │
+        ▼ (HandTracker._loop — daemon thread)
+[MediaPipe Hands]
+  world_landmarks → compute_targets() → tip 벡터 4개
+  color frame → cv2 표시 (30Hz gate)
+        │
+        ▼ (공유변수: _latest_filtered, _ik_lock)
+[_ik_worker 스레드 @ 200Hz]
+  data.mocap_pos 업데이트
+  mink.solve_ik() → configuration.integrate_inplace()
+  mujoco.mj_forward()
+  → qpos[9] 추출 → _latest_qpos
+        │
+        ▼ (메인 루프 @ rate.sleep())
+[ROS2 publish]
+  /hand_commands (Float64MultiArray[9])
+        │
+        ├─ [라즈베리파이] servo_driver_node.py
+        │    /hand_commands 구독
+        │    CTRL_RANGE 클리핑 + SERVO_OFFSET + SERVO_DIRECTION
+        │    sync_write_goal_position → SCS0009 서보 9개
+        │
+        └─ [선택] mujoco_replay_node.py
+             /hand_commands 구독
+             data.qpos 직접 대입 + mj_forward
+             30Hz 타이머 → viewer.sync()
+```
+
+**스레드 공유변수 보호**
+
+| 변수 | 보호 락 | 쓰는 쪽 | 읽는 쪽 |
+|------|---------|---------|---------|
+| `_latest_filtered` | `_ik_lock` | 메인 루프 | _ik_worker |
+| `_latest_qpos` | `_ik_lock` | _ik_worker | 메인 루프 |
+| `_targets`, `_frame` | `HandTracker._lock` | HandTracker._loop | 메인 루프 |
+
+---
+
+## mediapipe_new.py 주요 설계 (v4)
+
+### 핵심 상수 / 클래스
+
+| 이름 | 역할 |
+|------|------|
+| `JOINT_NAMES[9]` | MJCF 관절 이름 순서 (서보 ID 매핑 기준) |
+| `OFFSETS[4]` | 캘리브레이션 결과 저장 (palm frame 오프셋) |
+| `SCALE = 1.0` | world_landmarks(m) → IK 입력 스케일 |
+| `RateLimiter` | IK 스레드 200Hz 제한 |
+| `AdaptiveSmoother` | 속도 기반 가변 EMA (ALPHA_MIN=0.15 ~ ALPHA_MAX=0.65, JUMP_THRESHOLD=0.05m) + 이상치 제거 |
+| `HandTracker` | 카메라 + MediaPipe 백그라운드 스레드 |
+| `Calibrator` | 15프레임 평균 오프셋 계산 |
+
+### compute_targets() 알고리즘
+
+```
+world_landmarks[wrist, mid_mcp, pinky_mcp] → palm rotation matrix R (3×3)
+for each finger i:
+    v = world_landmarks[TIP_i] - world_landmarks[MCP_i]
+    # 엄지(finger4)만 예외: TIP - CMC(landmark 1) 사용
+    target[i] = R @ v * SCALE + OFFSETS[i]
+```
+
+**world_landmarks 사용 이유**: normalized landmarks 대비 카메라 기울기와 무관하게 안정적이며 depth 노이즈 없음.
+**엄지 벡터 변경**: TIP - WRIST → TIP - CMC(landmark 1). 엄지 굽힘/펼침 벡터가 더 명확하게 분리됨.
+
+---
+
+## servo_driver_node.py 상태 (2026-04-14)
+
+| 상수 | 현재 값 |
+|------|---------|
+| `SERVO_IDS` | `[1, 2, 3, 4, 5, 6, 9, 7, 8]` (JOINT_NAMES 순서 기준) |
+| `SERVO_DIRECTION` | `[1, 1, 1, 1, 1, 1, 1, -1, -1]` (실물 검증 필요) |
+| `SERVO_SPEED` | `100` (초기화 시 1회 전송) |
+
+**SERVO_OFFSET 현재 상태**
+
+| 인덱스 | 관절 | 값 | 상태 |
+|--------|------|-----|------|
+| [0] | finger1_motor1 | 0 | 🔲 미실측 |
+| [1] | finger1_motor2 | +0.243 | ✅ 실측 완료 |
+| [2] | finger2_motor1 | 0 | 🔲 미실측 |
+| [3] | finger2_motor2 | +0.177 | ✅ 실측 완료 |
+| [4] | finger3_motor1 | 0 | 🔲 미실측 |
+| [5] | finger3_motor2 | +0.268 | ✅ 실측 완료 |
+| [6] | finger4_motor1 | 0 | 🔲 미실측 |
+| [7] | finger4_motor2 | 0 | 🔲 미실측 |
+| [8] | finger4_motor3 | 0 | 🔲 미실측 |
 
 ---
 
