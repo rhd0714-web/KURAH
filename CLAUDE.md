@@ -1,6 +1,6 @@
-# AmazingHand 기반 의료 보조 자동 시술 시스템
+# AmazingHand 기반 의료 폐기물 자동 분류 시스템
 
-> Medical Assistance Automated Procedure System Based on AmazingHand  
+> Medical Waste Automatic Classification System Based on AmazingHand  
 > 기계공학과 4학년 | 5인 팀 | 9주
 
 ---
@@ -49,7 +49,7 @@
 | 리타게팅 | AmazingHand 내장 IK — fingertip 5개 엔드포인트 → 관절각 변환 |
 | 시뮬레이터 | MuJoCo (Phase 2 중심) / Isaac Lab (Phase 3 조건부) |
 | 학습 | BC → DAPG 확장 (BC는 DAPG Stage 1로 동일 데모 데이터 재활용) |
-| 제어 | Python + UDP 소켓 (노트북 ↔ 라즈베리파이) |
+| 제어 | Python + ROS2 topic (노트북 ↔ 라즈베리파이) |
 | 시연 대상 | 실리콘 팔 팬텀 고정 세팅 (실제 사람 대상 시연 없음) |
 
 ---
@@ -149,7 +149,7 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 | 3주차 | E | 거즈 대용 종이 겹침 수 실물 테스트 확정 |
 | 4주차 | A+B+E | 데모 100~300회 수집 (성공 에피소드만 저장) |
 | 4주차 | C+D | BC 학습 코드 구현 (정책 네트워크, 데이터로더, 학습 루프) |
-| 5주차 | 전원 | MuJoCo BC 학습 실행 + 실제 로봇 배포 인터페이스 준비 (UDP 소켓, 서보 제어) |
+| 5주차 | 전원 | MuJoCo BC 학습 실행 + 실제 로봇 배포 인터페이스 준비 (ROS2 브릿지, 서보 제어) |
 | 5주차 | E | 핀셋 파지 force 튜닝 |
 | 6주차 | 전원 | BC 정책 실제 로봇 배포 + 팬텀 대상 성능 검증 |
 
@@ -183,7 +183,7 @@ RealSense → 상처 segmentation 모델 → 상처 좌표 직접 추정
 | A | URDF 모델링 + IK 연결 | 데모 수집 + 학습 모니터링 | sim2real 배포 + 성능 평가 |
 | B | 듀얼캠 MediaPipe + ArUco 인식 | 데모 수집 + 하이퍼파라미터 튜닝 | 서보 피드백 System ID |
 | C | MuJoCo 튜토리얼 + URDF 임포트 | MuJoCo 환경 구축 + BC 코드 구현 | Isaac Lab 이식 + DAPG 학습 |
-| D | DAPG 원본 코드 분석 | BC 학습 코드 구현 + UDP 소켓 브릿지 | Domain Randomization + 상처 인식 모델 시도 |
+| D | DAPG 원본 코드 분석 | BC 학습 코드 구현 + ROS2 브릿지 | Domain Randomization + 상처 인식 모델 시도 |
 | E | 하드웨어 수정 + 서보 테스트 + 핀셋 거치대 제작 | 데모 수집 + 핀셋 파지 force 튜닝 + 실제 로봇 배포 인터페이스 | 발표 자료 + 최종 성능 평가 |
 
 **공통 원칙**

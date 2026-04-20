@@ -477,11 +477,13 @@ def main():
 
     # --- ROS2 init ---
     hand_pub = None
+    tip_pub  = None
     ros_node = None
     if HAS_ROS2:
         rclpy.init()
         ros_node = Node("mediapipe_ik_node")
         hand_pub = ros_node.create_publisher(Float64MultiArray, "/hand_commands", 10)
+        tip_pub  = ros_node.create_publisher(Float64MultiArray, "/tip_vectors", 10)
 
     model = mujoco.MjModel.from_xml_path(MODEL_PATH)
     configuration = mink.Configuration(model)
@@ -641,6 +643,13 @@ def main():
                     labels = ["f1m1","f1m2","f2m1","f2m2","f3m1","f3m2","f4m3","f4m1","f4m2"]
                     vals = " ".join(f"{l}={v:+.2f}" for l, v in zip(labels, last_motor_pos))
                     print(f"[MOTOR] {vals}")
+                if tip_pub is not None:
+                    with _ik_lock:
+                        _filt = _latest_filtered
+                    if _filt is not None:
+                        tip_msg = Float64MultiArray()
+                        tip_msg.data = [v for tip in _filt for v in tip.tolist()]
+                        tip_pub.publish(tip_msg)
                 msg = Float64MultiArray()
                 msg.data = last_motor_pos.tolist()
                 hand_pub.publish(msg)

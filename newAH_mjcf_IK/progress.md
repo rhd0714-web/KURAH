@@ -148,6 +148,34 @@ onshape-to-robot .
 
 ---
 
+## 개발환경 실행 구성
+
+### 실행 방법
+```bash
+bash start_all.sh
+```
+
+### 노드 구성
+| 파일 | 역할 |
+|------|------|
+| mediapipe_new.py | MediaPipe + Mink IK + ROS2 publish |
+| servo_driver_node.py | /hand_commands → SCS0009 서보 제어 |
+| mujoco_replay_node.py | /hand_commands + /tip_vectors → 3D 시각화 |
+| plotjuggler | /hand_commands, /tip_vectors 실시간 그래프 |
+
+### PlotJuggler 사용법
+1. 실행 후 Start 클릭
+2. ROS2 Topic Subscriber 선택
+3. /hand_commands, /tip_vectors 체크 → OK
+4. 왼쪽 토픽 목록에서 그래프 창으로 드래그앤드롭
+
+### 설치
+```bash
+sudo apt install ros-jazzy-plotjuggler-ros
+```
+
+---
+
 ## 현재 아키텍처 (2026-04-14 기준)
 
 ```

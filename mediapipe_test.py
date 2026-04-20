@@ -26,7 +26,7 @@ from pathlib import Path
 # ── 상수 ──────────────────────────────────────────────────────────────────
 MJCF_PATH = Path(__file__).parent / "newAH_mjcf_IK" / "scene.xml"
 DT        = 0.01   # 100 Hz
-CAM_INDEX = 6
+CAM_INDEX = 0
 SCALE     = 1.0
 
 # tip site 이름 → mocap body 이름 → mocap index 순서

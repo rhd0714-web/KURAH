@@ -1,0 +1,9 @@
+Thu Apr  9 22:56:43 2026
+ERROR: mj_copyDataVisual: attempting to copy mjData while stack is in use
+
+Thu Apr  9 22:57:24 2026
+ERROR: mj_copyDataVisual: attempting to copy mjData while stack is in use
+
+Thu Apr  9 22:58:00 2026
+ERROR: mj_copyDataVisual: attempting to copy mjData while stack is in use
+
